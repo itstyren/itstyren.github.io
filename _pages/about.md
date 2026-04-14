@@ -9,8 +9,8 @@ redirect_from:
 ---
 ---
 
->**Seeking Opportunities** \
->I am actively seeking postdoctoral positions and am available to start at any time.
+<!-- >**Seeking Opportunities** \
+>I am actively seeking postdoctoral positions and am available to start at any time. -->
 
 
 I am currently doing a PhD  in Computer Science at the University of Manchester, supervised by [Prof. Xiao-Jun Zeng](https://scholar.google.co.uk/citations?user=jb-bYtIAAAAJ&hl=en) and co-supervised by [Dr. Ke Chen](https://scholar.google.co.uk/citations?user=-pGdSi4AAAAJ&hl=en). I graduated from Wuhan University with an MSc in Management Science and Engineering in 2022 and from Wuhan University of Technology with a BSc in Management Information Systems in 2019.
@@ -24,6 +24,8 @@ Building on this foundation, my doctoral research examines how cooperative facil
 News
 ======
 ---
+-[April 2026] Our journal paper, ["Linguistic preference relations with weakened hedges embedded graph model for water resource conflict resolution"](https://www.sciencedirect.com/science/article/pii/S0306457326001743) has been accepted in Information Processing & Management, where I serve as corresponding author.
+
 - [July 2025] I am currently doing a research visit at the Universiy of Amsterdam, hosted by [Fernando P. Santos](https://fp-santos.github.io/) and funded by the [ELIAS Mobility Program](https://elias-ai.eu/mobility-program/).
 
 - [May 2025] I was awarded the [Carole Goble Medal for Outstanding Doctoral Paper](https://studentnet.cs.manchester.ac.uk/pgr/symposium/prizes.php) in Computer Science at The University of Manchester.
