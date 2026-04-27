@@ -24,7 +24,7 @@ Building on this foundation, my doctoral research examines how cooperative facil
 News
 ======
 ---
--[April 2026] Our journal paper, ["Linguistic preference relations with weakened hedges embedded graph model for water resource conflict resolution"](https://www.sciencedirect.com/science/article/pii/S0306457326001743) has been accepted in Information Processing & Management, where I serve as corresponding author.
+- [April 2026] Our journal paper, ["Linguistic preference relations with weakened hedges embedded graph model for water resource conflict resolution"](https://www.sciencedirect.com/science/article/pii/S0306457326001743) has been accepted in Information Processing & Management, where I serve as corresponding author.
 
 - [July 2025] I am currently doing a research visit at the Universiy of Amsterdam, hosted by [Fernando P. Santos](https://fp-santos.github.io/) and funded by the [ELIAS Mobility Program](https://elias-ai.eu/mobility-program/).
 
