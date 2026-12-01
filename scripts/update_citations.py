@@ -6,9 +6,10 @@ Scholar's paper titles to the entries in src/data/papers.bib. An entry can name
 its Scholar paper explicitly with `scholar_id = {<the part after the colon in
 citation_for_view>}` if its title differs too much to match.
 
-Google Scholar often blocks requests from cloud servers (such as GitHub Actions).
-When that happens this script keeps the previous numbers and exits 0, so the
-site never loses data or breaks; the next scheduled run simply tries again.
+Google Scholar blocks requests from cloud servers (GitHub Actions gets 403), so
+this runs weekly on Tianyu's own machine via scripts/update_citations_local.sh and
+a systemd user timer (see README). If Scholar cannot be read, the previous numbers
+are kept and the script exits 0, so the site never loses data.
 
 Standard library only:  python3 scripts/update_citations.py
 """
@@ -33,8 +34,7 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
 
 
 def warn(msg: str) -> None:
-    # Shows up as a yellow annotation in GitHub Actions; plain text elsewhere.
-    print(f"::warning::{msg}")
+    print(f"warning: {msg}", file=sys.stderr)
 
 
 def scholar_user() -> str:

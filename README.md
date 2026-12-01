@@ -44,6 +44,20 @@ npm run build      # production build into dist/
 ## Deployment
 
 - `.github/workflows/deploy.yml` builds and publishes on every push to `master`.
-- `.github/workflows/citations.yml` reads Google Scholar every Monday and redeploys if the numbers changed. Scholar sometimes blocks GitHub's servers; then the old numbers are kept. To refresh by hand, run `python3 scripts/update_citations.py` locally and commit the result.
+  One-time setting: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
-One-time setting: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+### Citation counts
+
+Google Scholar answers `403` to GitHub's servers, so the counts are refreshed from a personal machine instead:
+
+- `scripts/update_citations.py` reads the public Scholar profile (standard library only) and rewrites `src/data/citations.json` if the numbers changed.
+- `scripts/update_citations_local.sh` pulls, runs it, and commits and pushes when something changed; the push triggers a deploy.
+- On `tyren-mif` a systemd user timer runs that script every Monday from a separate clone in `~/.local/share/tyren-page-citations/`, so it never touches a working copy:
+
+```bash
+systemctl --user list-timers tyren-page-citations.timer   # next run
+systemctl --user start tyren-page-citations.service       # run now
+journalctl --user -u tyren-page-citations.service -n 20   # last output
+```
+
+Because the timer pushes commits, run `git pull` before editing in another clone.
