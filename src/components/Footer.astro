@@ -3,7 +3,7 @@ import { profile, buildDate } from '../lib/data';
 const updated = buildDate.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
 ---
 <footer class="site-footer">
-  <div class="container inner">
+  <div class="container wide inner">
     <span>© {buildDate.getFullYear()} {profile.name}</span>
     <span>Last updated {updated}</span>
   </div>

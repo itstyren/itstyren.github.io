@@ -4,29 +4,26 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import PaperCard from '../components/PaperCard.astro';
 import { Content as About } from '../data/about.md';
-import { profile, news, selectedPapers, citations, md } from '../lib/data';
+import { profile, news, selectedPapers, md } from '../lib/data';
 import avatar from '../assets/avatar.jpg';
 
 const NEWS_SHOWN = 5;
 const recentNews = news.slice(0, NEWS_SHOWN);
 const olderNews = news.slice(NEWS_SHOWN);
-const scholarLink = profile.links.find((l) => l.url.includes('scholar.google'));
 ---
 <Base>
-  <div class="container">
-    <section class="hero">
+  <div class="container home">
+    <!-- Wide screens: a sticky profile column. Narrow screens: a hero at the top. -->
+    <aside class="profile" aria-label="Profile">
       <Image class="avatar" src={avatar} alt={`Portrait of ${profile.name}`} width={480} height={480} widths={[160, 320, 480]}
         sizes="160px" loading="eager" fetchpriority="high" />
       <div class="intro">
         <h1>{profile.name}</h1>
         <p class="role">
-          {profile.role} ·
-          {profile.affiliation_url ? <a href={profile.affiliation_url}>{profile.affiliation}</a> : profile.affiliation}
+          <span>{profile.role}</span><span class="sep"> · </span><span class="aff">{profile.affiliation_url ? <a href={profile.affiliation_url}>{profile.affiliation}</a> : profile.affiliation}</span>
         </p>
+        {profile.location && <p class="loc"><Icon name="location" />{profile.location}</p>}
         <p class="tagline">{profile.tagline}</p>
-        <ul class="chips" aria-label="Research interests">
-          {profile.interests.map((t) => <li class="chip">{t}</li>)}
-        </ul>
         <div class="links">
           {profile.links.map((l) => (
             <a class="icon-link" href={l.url} target={l.url.startsWith('http') ? '_blank' : undefined}
@@ -34,20 +31,11 @@ const scholarLink = profile.links.find((l) => l.url.includes('scholar.google'));
               <Icon name={l.icon} label={l.label} />
             </a>
           ))}
-          <a class="cv-btn" href="/cv/" target="_blank" rel="noopener">CV<Icon name="external" /></a>
         </div>
-        {citations.total !== null && scholarLink && (
-          <p class="stats">
-            <a href={scholarLink.url} target="_blank" rel="noopener">
-              <span class="num">{citations.total.toLocaleString('en-GB')}</span> citations
-              {citations.h_index !== null && <> · h-index <span class="num">{citations.h_index}</span></>}
-            </a>
-            <span class="src"> on Google Scholar</span>
-          </p>
-        )}
       </div>
-    </section>
+    </aside>
 
+    <div class="content">
     <section class="section" id="about" aria-labelledby="about-h">
       <h2 class="section-title" id="about-h">About</h2>
       <div class="prose"><About /></div>
@@ -148,12 +136,13 @@ const scholarLink = profile.links.find((l) => l.url.includes('scholar.google'));
         )}
       </dl>
     </section>
+    </div>
   </div>
 </Base>
 
 <style>
-  /* ---------- hero ---------- */
-  .hero {
+  /* ---------- profile: hero on top (narrow) ---------- */
+  .profile {
     display: grid;
     grid-template-columns: 10rem 1fr;
     gap: 2.25rem;
@@ -167,10 +156,18 @@ const scholarLink = profile.links.find((l) => l.url.includes('scholar.google'));
     border-radius: 1.5rem;
     box-shadow: var(--shadow);
   }
-  .hero h1 { font-size: clamp(2rem, 5vw, 2.6rem); letter-spacing: -0.02em; }
+  .profile h1 { font-size: clamp(2rem, 5vw, 2.6rem); letter-spacing: -0.02em; }
   .role { margin: 0.35rem 0 0; color: var(--text-2); font-weight: 500; }
   .role a { color: inherit; text-decoration-color: var(--border-strong); }
   .role a:hover { color: var(--accent); }
+  .loc {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0.2rem 0 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
   .tagline {
     margin: 0.9rem 0 0;
     font-family: var(--font-serif);
@@ -178,8 +175,8 @@ const scholarLink = profile.links.find((l) => l.url.includes('scholar.google'));
     line-height: 1.55;
     color: var(--text);
     max-width: 36rem;
+    text-wrap: balance;
   }
-  .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1rem 0 0; padding: 0; list-style: none; }
   .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin-top: 1.15rem; }
   .icon-link {
     display: grid;
@@ -194,30 +191,41 @@ const scholarLink = profile.links.find((l) => l.url.includes('scholar.google'));
   }
   .icon-link:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-1px); }
   .icon-link :global(.icon) { width: 1.05rem; height: 1.05rem; }
-  .cv-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.2rem;
-    height: 2.3rem;
-    padding: 0 1rem;
-    margin-left: 0.35rem;
-    border-radius: 999px;
-    background: var(--accent);
-    color: var(--on-accent);
-    font-size: 0.9rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition: background-color 0.15s;
-  }
-  .cv-btn:hover { background: var(--accent-hover); color: var(--on-accent); }
-  .stats { margin: 0.9rem 0 0; font-size: 0.85rem; color: var(--muted); }
-  .stats a { color: var(--text-2); text-decoration: none; }
-  .stats a:hover { color: var(--accent); }
-  .num { font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
 
   @media (max-width: 40rem) {
-    .hero { grid-template-columns: 1fr; gap: 1.25rem; padding-top: 2rem; }
+    .profile { grid-template-columns: 1fr; gap: 1.25rem; padding-top: 2rem; }
+    .role .sep { display: none; }
+    .role span { display: block; }
     .avatar { width: 7.5rem; height: 7.5rem; border-radius: 1.25rem; }
+  }
+
+  /* ---------- profile: sticky left column (wide) ---------- */
+  @media (min-width: 68rem) {
+    .home {
+      display: grid;
+      grid-template-columns: var(--side) minmax(0, 1fr);
+      column-gap: 3.5rem;
+      max-width: calc(var(--wide) + 2 * var(--gutter));
+    }
+    .profile {
+      display: block;
+      align-self: start;
+      margin-top: 3.25rem;
+      padding: 0;
+    }
+    .avatar { width: 9.5rem; height: 9.5rem; border-radius: 1.4rem; }
+    .profile h1 { margin-top: 1.25rem; font-size: 1.85rem; }
+    .role { font-size: 0.95rem; line-height: 1.45; }
+    .role .sep { display: none; }
+    .role span { display: block; }
+    .aff { margin-top: 0.1rem; }
+    .tagline { margin-top: 0.9rem; font-size: 1.05rem; line-height: 1.55; }
+    .links { margin-top: 1.1rem; }
+    .content > .section:first-child { padding-top: 3.25rem; }
+  }
+  /* Stick only when the whole column fits on screen. */
+  @media (min-width: 68rem) and (min-height: 36rem) {
+    .profile { position: sticky; top: 5.5rem; }
   }
 
   /* ---------- news ---------- */

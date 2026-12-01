@@ -19,12 +19,14 @@ const updated = citations.updated
   : null;
 ---
 <Base title="Publications" description={`Publications by ${profile.name}.`}>
-  <div class="container">
+  <div class="container pubs">
+    <aside class="side">
     <header class="page-head">
       <h1>Publications</h1>
       <p class="lede">
         {papers.length} papers
         {citations.total !== null && <> · <span class="num">{citations.total.toLocaleString('en-GB')}</span> citations</>}
+        {citations.h_index !== null && <> · h-index <span class="num">{citations.h_index}</span></>}
         {scholarLink && (
           <> · <a href={scholarLink.url} target="_blank" rel="noopener">Google Scholar<Icon name="external" /></a></>
         )}
@@ -40,6 +42,7 @@ const updated = citations.updated
       </label>
       <div class="filters">
         <div class="group" role="group" aria-label="Topic">
+          <p class="group-label" aria-hidden="true">Topic</p>
           <button type="button" class="seg" data-topic="" aria-pressed="true">All topics</button>
           {Object.entries(TOPICS).map(([id, label]) => topicCounts[id] > 0 && (
             <button type="button" class="seg" data-topic={id} aria-pressed="false">
@@ -49,6 +52,7 @@ const updated = citations.updated
         </div>
         {kinds.length > 1 && (
           <div class="group" role="group" aria-label="Type">
+            <p class="group-label" aria-hidden="true">Type</p>
             <button type="button" class="seg" data-kind="" aria-pressed="true">All types</button>
             {kinds.map((k) => <button type="button" class="seg" data-kind={k.id} aria-pressed="false">{k.label}</button>)}
           </div>
@@ -56,6 +60,7 @@ const updated = citations.updated
       </div>
       <p class="status" aria-live="polite"><span id="pub-count">{papers.length}</span> of {papers.length} shown · <sup>*</sup> Corresponding author</p>
     </div>
+    </aside>
 
     <div id="pub-list">
       {groups.map(([year, list]) => (
@@ -221,6 +226,8 @@ const updated = citations.updated
   .entries { margin: 0; padding: 0; list-style: none; }
   .entries :global(.entry[hidden]) { display: none; }
 
+  .group-label { display: none; }
+
   .empty { padding: 2rem 0; color: var(--muted); text-align: center; }
   .reset {
     border: 0;
@@ -230,6 +237,40 @@ const updated = citations.updated
     cursor: pointer;
     text-decoration: underline;
     text-underline-offset: 0.18em;
+  }
+
+  /* Wide screens: search and filters in a sticky left column, like the home page. */
+  @media (min-width: 68rem) {
+    .pubs {
+      display: grid;
+      grid-template-columns: var(--side) minmax(0, 1fr);
+      column-gap: 3.5rem;
+      max-width: calc(var(--wide) + 2 * var(--gutter));
+    }
+    .side { align-self: start; margin-top: 3.25rem; }
+    .page-head { padding-top: 0; }
+    .page-head h1 { font-size: 2.2rem; }
+    .lede { font-size: 0.95rem; }
+    .toolbar { margin-top: 1.5rem; padding-bottom: 0; border-bottom: 0; }
+    .filters { flex-direction: column; gap: 1.1rem; margin-top: 1.25rem; }
+    .group { flex-direction: column; gap: 0.3rem; }
+    .group-label {
+      display: block;
+      margin: 0 0 0.15rem;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .seg { justify-content: space-between; border-radius: var(--radius-sm); padding: 0.35rem 0.7rem; }
+    .status { margin-top: 1.1rem; line-height: 1.5; }
+    #pub-list { padding-top: 2.1rem; }
+    .year:first-child { padding-top: 0; }
+    .year-label { top: 5.5rem; }
+  }
+  @media (min-width: 68rem) and (min-height: 47rem) {
+    .side { position: sticky; top: 5.5rem; }
   }
 
   @media (max-width: 40rem) {

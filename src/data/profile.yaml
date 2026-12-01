@@ -9,11 +9,9 @@ location: Manchester, UK
 email: tianyu.ren@manchester.ac.uk
 
 # One sentence under your name on the home page.
-tagline: >-
-  I study how cooperation, reputation and norms emerge among learning agents,
-  using multi-agent reinforcement learning and evolutionary game theory.
+tagline: I study how cooperation and norms emerge among learning agents.
 
-# Research-area chips under the tagline.
+# Research keywords. Not shown on the page; given to search engines (schema.org knowsAbout).
 interests:
   - Multi-Agent Reinforcement Learning
   - Evolution of Cooperation
