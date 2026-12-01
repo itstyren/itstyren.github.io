@@ -1,6 +1,21 @@
 # Newest first. `date` is YYYY-MM. `text` is Markdown (links allowed).
 # The home page shows the first 5; the rest sit behind "Older news".
 
+- date: 2026-12
+  text: >-
+    My first-authored paper, "Learning with Emergent Reputation and Consequence Reasoning",
+    has been accepted at AAAI-27.
+
+- date: 2026-07
+  text: >-
+    I joined the [Cooper Group](https://liverpool.ac.uk/cooper-group) at the University of
+    Liverpool as a Postdoctoral Researcher.
+
+- date: 2026-06
+  text: >-
+    I passed my PhD viva at the University of Manchester. My thesis is
+    [*Selective Interaction and Reputation Dynamics for Collective Intelligence in Cooperative Multi-Agent Systems*](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=lTEUrcIAAAAJ&citation_for_view=lTEUrcIAAAAJ:4DMP91E08xMC).
+
 - date: 2026-04
   text: >-
     Our journal paper, ["Linguistic preference relations with weakened hedges embedded graph model for water resource conflict resolution"](https://doi.org/10.1016/j.ipm.2026.104783),
@@ -8,8 +23,8 @@
 
 - date: 2025-07
   text: >-
-    I am currently doing a research visit at the University of Amsterdam, hosted by
-    [Fernando P. Santos](https://fp-santos.github.io/) and funded by the
+    I started a research visit at the University of Amsterdam (July–August and October–November 2025),
+    hosted by [Fernando P. Santos](https://fp-santos.github.io/) and funded by the
     [ELIAS Mobility Program](https://elias-ai.eu/mobility-program/).
 
 - date: 2025-05

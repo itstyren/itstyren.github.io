@@ -8,7 +8,7 @@ const scholarUrl = (title: string) =>
   `https://scholar.google.com/scholar?q=${encodeURIComponent(`"${title}"`)}`;
 ---
 <div class="actions">
-  {paper.link && <a class="pill" href={paper.link} target="_blank" rel="noopener"><Icon name="paper" />Paper</a>}
+  {paper.link && <a class="pill" href={paper.link} target="_blank" rel="noopener"><Icon name="paper" />{paper.kind === 'thesis' ? 'Thesis' : 'Paper'}</a>}
   {paper.pdf && <a class="pill" href={paper.pdf} target="_blank" rel="noopener"><Icon name="pdf" />PDF</a>}
   {paper.arxiv && paper.link !== `https://arxiv.org/abs/${paper.arxiv}` && (
     <a class="pill" href={`https://arxiv.org/abs/${paper.arxiv}`} target="_blank" rel="noopener"><Icon name="arxiv" />arXiv</a>

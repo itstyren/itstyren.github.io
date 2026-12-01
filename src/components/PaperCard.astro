@@ -26,7 +26,7 @@ const venueLabel = `${paper.abbr || paper.kind} ${paper.year}`;
     <h3 class="title">
       {paper.link ? <a href={paper.link} target="_blank" rel="noopener">{paper.title}</a> : paper.title}
     </h3>
-    <Authors paper={paper} />
+    <Authors paper={paper} markCorresponding={false} />
     <p class="venue"><em>{paper.venue}</em>, {paper.year}</p>
     {paper.tldr && <p class="tldr">{paper.tldr}</p>}
     <PaperActions paper={paper} idPrefix="sel-" />

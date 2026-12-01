@@ -36,17 +36,19 @@ const Profile = z.object({
   scholar_id: z.string().optional(),
   self: z.object({ last: z.string(), first: z.string() }),
   links: z.array(Link),
+  appointments: z.array(z.object({
+    role: z.string(), institution: z.string(), url: z.string().optional(),
+    period: z.coerce.string(), note: z.string().optional(),
+  })).default([]),
   education: z.array(z.object({
     degree: z.string(), institution: z.string(), period: z.coerce.string(), note: z.string().optional(),
+    thesis: z.string().optional(), thesis_url: z.string().optional(),
   })),
-  visits: z.array(z.object({
-    role: z.string(), institution: z.string(), period: z.coerce.string(), note: z.string().optional(),
-  })).default([]),
   awards: z.array(z.object({
     year: z.coerce.string(), title: z.string(), org: z.string().optional(), url: z.string().optional(),
   })).default([]),
   service: z.object({
-    program_committee: z.array(z.string()).default([]),
+    conferences: z.array(z.string()).default([]),
     editor: z.array(z.string()).default([]),
     reviewer: z.array(z.string()).default([]),
   }),
@@ -95,7 +97,7 @@ const previews = import.meta.glob<ImageMetadata>('../assets/papers/*', { eager: 
 export interface Author { name: string; self: boolean; }
 export interface Paper {
   key: string;
-  kind: 'journal' | 'conference' | 'preprint' | 'other';
+  kind: 'journal' | 'conference' | 'thesis' | 'preprint' | 'other';
   title: string;
   authors: Author[];
   venue: string;
@@ -142,12 +144,16 @@ function toPaper(e: ReturnType<typeof parseBib>[number], index: number): Paper &
     self: p.last === self.last && p.first.startsWith(self.first),
   }));
 
-  const kind =
+  const kind: Paper['kind'] =
     e.type === 'article' ? 'journal'
     : e.type === 'inproceedings' || e.type === 'conference' ? 'conference'
+    : e.type === 'phdthesis' || e.type === 'mastersthesis' ? 'thesis'
     : e.type === 'unpublished' || e.type === 'misc' ? (f.arxiv ? 'preprint' : 'other')
     : 'other';
-  const venue = f.journal ?? f.booktitle ?? (f.arxiv ? 'arXiv preprint' : f.publisher ?? '');
+  const thesisVenue = kind === 'thesis'
+    ? `${e.type === 'phdthesis' ? 'PhD' : 'Master’s'} thesis${f.school ? `, ${f.school}` : ''}`
+    : undefined;
+  const venue = f.journal ?? f.booktitle ?? thesisVenue ?? (f.arxiv ? 'arXiv preprint' : f.publisher ?? '');
   const details = [
     f.volume && (f.number ? `${f.volume}(${f.number})` : f.volume),
     f.pages,

@@ -1,14 +1,14 @@
 ---
 import type { Paper } from '../lib/data';
-interface Props { paper: Paper; }
-const { paper } = Astro.props;
+interface Props { paper: Paper; markCorresponding?: boolean; }
+const { paper, markCorresponding = true } = Astro.props;
 const last = paper.authors.length - 1;
 ---
 <p class="authors">
   {paper.authors.map((a, i) => (
     <Fragment>
       {a.self ? (
-        <strong class="me">{a.name}{paper.corresponding && <sup title="Corresponding author">*</sup>}</strong>
+        <strong class="me">{a.name}{markCorresponding && paper.corresponding && <sup title="Corresponding author">*</sup>}</strong>
       ) : (
         <span>{a.name}</span>
       )}

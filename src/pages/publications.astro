@@ -11,6 +11,7 @@ const topicCounts = Object.fromEntries(
 const kinds = [
   { id: 'journal', label: 'Journal' },
   { id: 'conference', label: 'Conference' },
+  { id: 'thesis', label: 'Thesis' },
   { id: 'preprint', label: 'Preprint' },
 ].filter((k) => papers.some((p) => p.kind === k.id));
 const scholarLink = profile.links.find((l) => l.url.includes('scholar.google'));
@@ -24,7 +25,7 @@ const updated = citations.updated
     <header class="page-head">
       <h1>Publications</h1>
       <p class="lede">
-        {papers.length} papers
+        {papers.length} publications
         {citations.total !== null && <> · <span class="num">{citations.total.toLocaleString('en-GB')}</span> citations</>}
         {citations.h_index !== null && <> · h-index <span class="num">{citations.h_index}</span></>}
         {scholarLink && (

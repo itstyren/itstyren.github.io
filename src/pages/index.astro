@@ -64,10 +64,27 @@ const olderNews = news.slice(NEWS_SHOWN);
       <h2 class="section-title" id="pubs-h">Selected Publications</h2>
       {selectedPapers.map((p) => <PaperCard paper={p} />)}
       <p class="all-pubs">
-        <span class="legend"><sup>*</sup> Corresponding author</span>
         <a class="more-link" href="/publications/">All publications<Icon name="arrow" /></a>
       </p>
     </section>
+
+    {profile.appointments.length > 0 && (
+      <section class="section" id="appointments" aria-labelledby="appt-h">
+        <h2 class="section-title" id="appt-h">Appointments</h2>
+        <ol class="timeline">
+          {profile.appointments.map((a) => (
+            <li>
+              <span class="period">{a.period}</span>
+              <div>
+                <p class="what">{a.role}</p>
+                <p class="where">{a.url ? <a href={a.url}>{a.institution}</a> : a.institution}</p>
+                {a.note && <p class="note" set:html={md(a.note)} />}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
 
     <section class="section" id="education" aria-labelledby="edu-h">
       <h2 class="section-title" id="edu-h">Education</h2>
@@ -78,28 +95,16 @@ const olderNews = news.slice(NEWS_SHOWN);
             <div>
               <p class="what">{e.degree}</p>
               <p class="where">{e.institution}</p>
+              {e.thesis && (
+                <p class="thesis">
+                  Thesis: {e.thesis_url ? <a href={e.thesis_url}><em>{e.thesis}</em></a> : <em>{e.thesis}</em>}
+                </p>
+              )}
               {e.note && <p class="note" set:html={md(e.note)} />}
             </div>
           </li>
         ))}
       </ol>
-      {profile.visits.length > 0 && (
-        <>
-          <h3 class="sub">Research Visits</h3>
-          <ol class="timeline">
-            {profile.visits.map((v) => (
-              <li>
-                <span class="period">{v.period}</span>
-                <div>
-                  <p class="what">{v.role}</p>
-                  <p class="where">{v.institution}</p>
-                  {v.note && <p class="note" set:html={md(v.note)} />}
-                </div>
-              </li>
-            ))}
-          </ol>
-        </>
-      )}
     </section>
 
     {profile.awards.length > 0 && (
@@ -122,15 +127,15 @@ const olderNews = news.slice(NEWS_SHOWN);
     <section class="section" id="service" aria-labelledby="service-h">
       <h2 class="section-title" id="service-h">Service</h2>
       <dl class="service">
-        {profile.service.program_committee.length > 0 && (
-          <div><dt>Program Committee</dt><dd>{profile.service.program_committee.join(' · ')}</dd></div>
+        {profile.service.conferences.length > 0 && (
+          <div><dt>Conference reviewer</dt><dd><ul class="conf">{profile.service.conferences.map((c) => <li>{c}</li>)}</ul></dd></div>
         )}
         {profile.service.editor.length > 0 && (
           <div><dt>Editorial</dt><dd>{profile.service.editor.join(' · ')}</dd></div>
         )}
         {profile.service.reviewer.length > 0 && (
           <div>
-            <dt>Reviewer</dt>
+            <dt>Journal reviewer</dt>
             <dd><ul class="reviewer">{profile.service.reviewer.map((r) => <li>{r}</li>)}</ul></dd>
           </div>
         )}
@@ -268,14 +273,12 @@ const olderNews = news.slice(NEWS_SHOWN);
   /* ---------- publications ---------- */
   .all-pubs {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-end;
     align-items: center;
     flex-wrap: wrap;
     gap: 0.5rem;
     margin-top: 1rem;
   }
-  .legend { color: var(--muted); font-size: 0.82rem; }
-  .legend sup { color: var(--accent); }
 
   /* ---------- timelines ---------- */
   .timeline { margin: 0; padding: 0; list-style: none; }
@@ -294,15 +297,9 @@ const olderNews = news.slice(NEWS_SHOWN);
   .what { margin: 0; font-weight: 600; color: var(--text); }
   .where { margin: 0; color: var(--text-2); font-size: 0.95rem; }
   .note { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.88rem; }
-  .sub {
-    margin: 1.6rem 0 0.4rem;
-    font-family: var(--font-sans);
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
+  .thesis { margin: 0.2rem 0 0; color: var(--text-2); font-size: 0.9rem; line-height: 1.5; }
+  .thesis a { color: inherit; text-decoration-color: var(--border-strong); }
+  .thesis a:hover { color: var(--accent); }
   @media (max-width: 30rem) {
     .timeline li { grid-template-columns: 1fr; gap: 0.1rem; }
   }
@@ -326,6 +323,8 @@ const olderNews = news.slice(NEWS_SHOWN);
     font-size: 0.9rem;
   }
   .reviewer li { break-inside: avoid; padding: 0.12rem 0; }
+  .conf { margin: 0; padding: 0; list-style: none; font-size: 0.9rem; }
+  .conf li { padding: 0.12rem 0; }
   @media (max-width: 40rem) {
     .reviewer { columns: 1; }
   }
