@@ -1,0 +1,239 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import PaperEntry from '../components/PaperEntry.astro';
+import { papers, papersByYear, TOPICS, citations, profile } from '../lib/data';
+
+const groups = papersByYear(papers);
+const topicCounts = Object.fromEntries(
+  Object.keys(TOPICS).map((t) => [t, papers.filter((p) => p.topic === t).length]),
+);
+const kinds = [
+  { id: 'journal', label: 'Journal' },
+  { id: 'conference', label: 'Conference' },
+  { id: 'preprint', label: 'Preprint' },
+].filter((k) => papers.some((p) => p.kind === k.id));
+const scholarLink = profile.links.find((l) => l.url.includes('scholar.google'));
+const updated = citations.updated
+  ? new Date(citations.updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+  : null;
+---
+<Base title="Publications" description={`Publications by ${profile.name}.`}>
+  <div class="container">
+    <header class="page-head">
+      <h1>Publications</h1>
+      <p class="lede">
+        {papers.length} papers
+        {citations.total !== null && <> · <span class="num">{citations.total.toLocaleString('en-GB')}</span> citations</>}
+        {scholarLink && (
+          <> · <a href={scholarLink.url} target="_blank" rel="noopener">Google Scholar<Icon name="external" /></a></>
+        )}
+      </p>
+      {updated && <p class="updated">Citation counts from Google Scholar, updated {updated}.</p>}
+    </header>
+
+    <div class="toolbar" role="search">
+      <label class="search">
+        <Icon name="search" />
+        <span class="visually-hidden">Search publications</span>
+        <input type="search" id="pub-search" placeholder="Search title, author, venue…" autocomplete="off" />
+      </label>
+      <div class="filters">
+        <div class="group" role="group" aria-label="Topic">
+          <button type="button" class="seg" data-topic="" aria-pressed="true">All topics</button>
+          {Object.entries(TOPICS).map(([id, label]) => topicCounts[id] > 0 && (
+            <button type="button" class="seg" data-topic={id} aria-pressed="false">
+              {label}<span class="count">{topicCounts[id]}</span>
+            </button>
+          ))}
+        </div>
+        {kinds.length > 1 && (
+          <div class="group" role="group" aria-label="Type">
+            <button type="button" class="seg" data-kind="" aria-pressed="true">All types</button>
+            {kinds.map((k) => <button type="button" class="seg" data-kind={k.id} aria-pressed="false">{k.label}</button>)}
+          </div>
+        )}
+      </div>
+      <p class="status" aria-live="polite"><span id="pub-count">{papers.length}</span> of {papers.length} shown · <sup>*</sup> Corresponding author</p>
+    </div>
+
+    <div id="pub-list">
+      {groups.map(([year, list]) => (
+        <section class="year" data-year={year} aria-labelledby={`y${year}`}>
+          <h2 id={`y${year}`} class="year-label">{year}</h2>
+          <ol class="entries">{list.map((p) => <PaperEntry paper={p} />)}</ol>
+        </section>
+      ))}
+      <p class="empty" hidden>No publications match. <button type="button" class="reset">Clear filters</button></p>
+    </div>
+  </div>
+</Base>
+
+<script>
+  const search = document.querySelector<HTMLInputElement>('#pub-search')!;
+  const entries = [...document.querySelectorAll<HTMLElement>('.entry')];
+  const years = [...document.querySelectorAll<HTMLElement>('.year')];
+  const count = document.querySelector('#pub-count')!;
+  const empty = document.querySelector<HTMLElement>('.empty')!;
+  const state = { topic: '', kind: '', q: '' };
+
+  function readUrl() {
+    const p = new URLSearchParams(location.search);
+    state.topic = p.get('topic') ?? '';
+    state.kind = p.get('type') ?? '';
+    state.q = p.get('q') ?? '';
+    search.value = state.q;
+  }
+
+  function writeUrl() {
+    const p = new URLSearchParams();
+    if (state.topic) p.set('topic', state.topic);
+    if (state.kind) p.set('type', state.kind);
+    if (state.q) p.set('q', state.q);
+    const qs = p.toString();
+    history.replaceState(null, '', `${location.pathname}${qs ? `?${qs}` : ''}${location.hash}`);
+  }
+
+  function apply() {
+    const words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const el of entries) {
+      const ok =
+        (!state.topic || el.dataset.topic === state.topic) &&
+        (!state.kind || el.dataset.kind === state.kind) &&
+        words.every((w) => el.dataset.search!.includes(w));
+      el.hidden = !ok;
+      if (ok) shown++;
+    }
+    for (const y of years) y.hidden = !y.querySelector('.entry:not([hidden])');
+    document.querySelectorAll<HTMLButtonElement>('[data-topic]').forEach((b) =>
+      b.setAttribute('aria-pressed', String(b.dataset.topic === state.topic)));
+    document.querySelectorAll<HTMLButtonElement>('[data-kind]').forEach((b) =>
+      b.setAttribute('aria-pressed', String(b.dataset.kind === state.kind)));
+    count.textContent = String(shown);
+    empty.hidden = shown > 0;
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('button.seg').forEach((b) =>
+    b.addEventListener('click', () => {
+      if ('topic' in b.dataset) state.topic = b.dataset.topic!;
+      if ('kind' in b.dataset) state.kind = b.dataset.kind!;
+      apply();
+      writeUrl();
+    }));
+  search.addEventListener('input', () => {
+    state.q = search.value.trim();
+    apply();
+    writeUrl();
+  });
+  document.querySelector('.reset')?.addEventListener('click', () => {
+    Object.assign(state, { topic: '', kind: '', q: '' });
+    search.value = '';
+    apply();
+    writeUrl();
+  });
+
+  readUrl();
+  apply();
+</script>
+
+<style>
+  .page-head { padding-top: 3rem; }
+  .page-head h1 { font-size: clamp(2rem, 5vw, 2.5rem); letter-spacing: -0.02em; }
+  .lede { margin: 0.5rem 0 0; color: var(--text-2); }
+  .lede a { display: inline-flex; align-items: center; gap: 0.1rem; }
+  .num { font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+  .updated { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.82rem; }
+
+  .toolbar {
+    margin-top: 1.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .search {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0 0.85rem;
+    height: 2.6rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--muted);
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .search:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .search input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 0.95rem;
+  }
+  .search input::placeholder { color: var(--muted); }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin-top: 0.7rem; }
+  .group { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .seg {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text-2);
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.15s, background-color 0.15s, border-color 0.15s;
+  }
+  .seg:hover { border-color: var(--accent); color: var(--accent); }
+  .seg[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .count { font-size: 0.72rem; opacity: 0.7; font-variant-numeric: tabular-nums; }
+  .status { margin: 0.6rem 0 0; color: var(--muted); font-size: 0.8rem; }
+  .status sup { color: var(--accent); }
+
+  .year {
+    display: grid;
+    grid-template-columns: 5rem 1fr;
+    gap: 1.25rem;
+    padding-top: 1.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .year[hidden] { display: none; }
+  .year:last-of-type { border-bottom: 0; }
+  .year-label {
+    position: sticky;
+    top: 4.5rem;
+    align-self: start;
+    padding-top: 1.05rem;
+    font-size: 1.6rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .entries { margin: 0; padding: 0; list-style: none; }
+  .entries :global(.entry[hidden]) { display: none; }
+
+  .empty { padding: 2rem 0; color: var(--muted); text-align: center; }
+  .reset {
+    border: 0;
+    background: none;
+    color: var(--accent);
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  @media (max-width: 40rem) {
+    .year { grid-template-columns: 1fr; gap: 0; }
+    .year-label { position: static; padding-top: 0.5rem; font-size: 1.3rem; }
+  }
+</style>

@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+<Base title="Page not found" noindex>
+  <div class="container nf">
+    <p class="code">404</p>
+    <h1>This page does not exist</h1>
+    <p>The site was redesigned in December 2026, so an old link may have moved.</p>
+    <p class="go">
+      <a class="more-link" href="/">Home<Icon name="arrow" /></a>
+      <a class="more-link" href="/publications/">Publications<Icon name="arrow" /></a>
+    </p>
+  </div>
+</Base>
+
+<style>
+  .nf { padding-top: 5rem; }
+  .code { margin: 0; font-family: var(--font-serif); font-size: 4rem; font-weight: 600; color: var(--accent); line-height: 1; }
+  h1 { margin: 0.75rem 0 0.75rem; font-size: 1.8rem; }
+  p { color: var(--text-2); }
+  .go { display: flex; gap: 1.5rem; margin-top: 1.5rem; }
+</style>

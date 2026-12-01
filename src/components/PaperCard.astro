@@ -1,0 +1,104 @@
+---
+// A selected paper on the home page: figure (or venue tile) + text.
+import { Image } from 'astro:assets';
+import Authors from './Authors.astro';
+import PaperActions from './PaperActions.astro';
+import type { Paper } from '../lib/data';
+interface Props { paper: Paper; }
+const { paper } = Astro.props;
+const venueLabel = `${paper.abbr || paper.kind} ${paper.year}`;
+---
+<article class="card" id={`sel-${paper.key}`}>
+  <div class="thumb">
+    {paper.preview ? (
+      <div class="figure">
+        <Image src={paper.preview} alt="" width={480} widths={[240, 480]} sizes="(max-width: 40rem) 100vw, 240px" loading="lazy" />
+      </div>
+    ) : (
+      <div class="tile" aria-hidden="true">
+        <span class="tile-abbr">{paper.abbr}</span>
+        <span class="tile-year">{paper.year}</span>
+      </div>
+    )}
+    <span class="corner badge-solid">{venueLabel}</span>
+  </div>
+  <div class="body">
+    <h3 class="title">
+      {paper.link ? <a href={paper.link} target="_blank" rel="noopener">{paper.title}</a> : paper.title}
+    </h3>
+    <Authors paper={paper} />
+    <p class="venue"><em>{paper.venue}</em>, {paper.year}</p>
+    {paper.tldr && <p class="tldr">{paper.tldr}</p>}
+    <PaperActions paper={paper} idPrefix="sel-" />
+  </div>
+</article>
+
+<style>
+  .card {
+    display: grid;
+    grid-template-columns: 13.5rem 1fr;
+    gap: 1.4rem;
+    padding: 1.15rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+  .card + .card { margin-top: 1rem; }
+
+  .thumb { position: relative; align-self: start; }
+  .figure, .tile {
+    aspect-ratio: 16 / 10;
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .figure {
+    display: grid;
+    place-items: center;
+    padding: 0.45rem;
+    background: var(--figure-bg);
+    border: 1px solid var(--border);
+  }
+  .figure :global(img) { width: 100%; height: 100%; object-fit: contain; }
+  .tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.1rem;
+    background:
+      radial-gradient(circle at 20% 15%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%),
+      linear-gradient(135deg, color-mix(in srgb, var(--accent) 14%, var(--surface)), color-mix(in srgb, var(--accent) 4%, var(--surface)));
+    border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--border));
+    color: var(--accent);
+  }
+  .tile-abbr { font-family: var(--font-serif); font-size: 2rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.1; }
+  .tile-year { font-size: 0.85rem; font-weight: 500; opacity: 0.75; font-variant-numeric: tabular-nums; }
+  .corner {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+  }
+  .badge-solid {
+    padding: 0.1rem 0.5rem;
+    border-radius: 5px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.15);
+  }
+  .tile + .corner { display: none; }
+
+  .title { font-size: 1.08rem; line-height: 1.35; }
+  .title a { color: var(--text); text-decoration: none; }
+  .title a:hover { color: var(--accent); text-decoration: underline; text-decoration-color: var(--accent-line); }
+  .venue { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.88rem; }
+  .tldr { margin: 0.55rem 0 0; color: var(--text-2); font-size: 0.9rem; line-height: 1.6; }
+
+  @media (max-width: 40rem) {
+    .card { grid-template-columns: 1fr; gap: 1rem; padding: 1rem; }
+    .figure, .tile { aspect-ratio: 2 / 1; }
+  }
+</style>

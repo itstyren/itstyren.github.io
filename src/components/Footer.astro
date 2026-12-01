@@ -1,0 +1,26 @@
+---
+import { profile, buildDate } from '../lib/data';
+const updated = buildDate.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+---
+<footer class="site-footer">
+  <div class="container inner">
+    <span>© {buildDate.getFullYear()} {profile.name}</span>
+    <span>Last updated {updated}</span>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: 5rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    padding-block: 1.75rem 2.25rem;
+  }
+</style>

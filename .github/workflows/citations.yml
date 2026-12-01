@@ -1,0 +1,46 @@
+name: Update citation counts
+
+# Weekly: read Google Scholar, and if the numbers changed, commit
+# src/data/citations.json and redeploy. If Scholar blocks the request
+# (common from cloud IPs) nothing changes and the run still succeeds.
+on:
+  schedule:
+    - cron: '17 4 * * 1' # Mondays 04:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write # commit citations.json
+  actions: write  # start the deploy workflow
+
+concurrency:
+  group: citations
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Read Google Scholar
+        run: python scripts/update_citations.py
+
+      - name: Commit and redeploy if the counts changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- src/data/citations.json; then
+            echo "No change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/citations.json
+          git commit -m "Update citation counts"
+          git push
+          # Pushes made with GITHUB_TOKEN do not trigger other workflows, so start the deploy explicitly.
+          gh workflow run deploy.yml --ref "$GITHUB_REF_NAME"

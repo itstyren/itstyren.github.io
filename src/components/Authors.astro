@@ -1,0 +1,25 @@
+---
+import type { Paper } from '../lib/data';
+interface Props { paper: Paper; }
+const { paper } = Astro.props;
+const last = paper.authors.length - 1;
+---
+<p class="authors">
+  {paper.authors.map((a, i) => (
+    <Fragment>
+      {a.self ? (
+        <strong class="me">{a.name}{paper.corresponding && <sup title="Corresponding author">*</sup>}</strong>
+      ) : (
+        <span>{a.name}</span>
+      )}
+      {i < last && <span class="sep">{i === last - 1 ? (last === 1 ? ' and ' : ', and ') : ', '}</span>}
+    </Fragment>
+  ))}
+</p>
+
+<style>
+  .authors { margin: 0.2rem 0 0; color: var(--text-2); font-size: 0.9rem; line-height: 1.55; }
+  .me { color: var(--text); font-weight: 600; }
+  sup { font-size: 0.75em; margin-left: 0.05em; color: var(--accent); }
+  .sep { white-space: pre; }
+</style>

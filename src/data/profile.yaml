@@ -1,0 +1,88 @@
+# Everything about you that is not a paper or a news item.
+# Edit this file, save, and the site updates.
+
+name: Tianyu Ren
+role: PhD Candidate in Computer Science
+affiliation: University of Manchester
+affiliation_url: https://www.manchester.ac.uk/
+location: Manchester, UK
+email: tianyu.ren@manchester.ac.uk
+
+# One sentence under your name on the home page.
+tagline: >-
+  I study how cooperation, reputation and norms emerge among learning agents,
+  using multi-agent reinforcement learning and evolutionary game theory.
+
+# Research-area chips under the tagline.
+interests:
+  - Multi-Agent Reinforcement Learning
+  - Evolution of Cooperation
+  - Reputation & Social Norms
+  - Evolutionary Game Theory
+
+# The "CV" link in the navigation (also reachable at tyren.page/cv/).
+cv: https://drive.google.com/file/d/1-GklkYfnlO5leNHX4KhMRysg4YwXM90X/view?usp=sharing
+
+# Google Scholar user id, used by the citation-count workflow.
+scholar_id: lTEUrcIAAAAJ
+
+# How your name appears in author lists, for bolding it in papers.bib entries.
+self:
+  last: Ren
+  first: Tianyu
+
+links:
+  - { label: Email, icon: mail, url: "mailto:tianyu.ren@manchester.ac.uk" }
+  - { label: Google Scholar, icon: gscholar, url: "https://scholar.google.com/citations?user=lTEUrcIAAAAJ&hl=en" }
+  - { label: ORCID, icon: orcid, url: "https://orcid.org/0000-0002-7053-2796" }
+  - { label: GitHub, icon: github, url: "https://github.com/itstyren" }
+  - { label: LinkedIn, icon: linkedin, url: "https://www.linkedin.com/in/tianyu-ren-128217257" }
+  - { label: X, icon: x, url: "https://x.com/itsTianyuRen" }
+
+education:
+  - degree: PhD in Computer Science
+    institution: University of Manchester
+    period: 2022 – present
+    note: >-
+      Supervised by [Prof. Xiao-Jun Zeng](https://scholar.google.co.uk/citations?user=jb-bYtIAAAAJ&hl=en)
+      and [Dr. Ke Chen](https://scholar.google.co.uk/citations?user=-pGdSi4AAAAJ&hl=en)
+  - degree: MSc in Management Science and Engineering
+    institution: Wuhan University
+    period: 2019 – 2022
+  - degree: BSc in Management Information Systems
+    institution: Wuhan University of Technology
+    period: 2015 – 2019
+
+visits:
+  - role: Visiting Researcher
+    institution: University of Amsterdam
+    period: 2025
+    note: >-
+      Hosted by [Fernando P. Santos](https://fp-santos.github.io/), funded by the
+      [ELIAS Mobility Program](https://elias-ai.eu/mobility-program/)
+
+awards:
+  - year: 2025
+    title: Carole Goble Medal for Outstanding Doctoral Paper
+    org: Department of Computer Science, The University of Manchester
+    url: https://studentnet.cs.manchester.ac.uk/pgr/symposium/prizes.php
+
+service:
+  program_committee:
+    - IJCAI (2026)
+  editor:
+    - PLOS One (2022 – 2024), Guest Editor
+  reviewer:
+    - IEEE Transactions on Evolutionary Computation (2023, 2024)
+    - IEEE Transactions on Neural Networks and Learning Systems (2025, 2026)
+    - IEEE Transactions on Cybernetics (2025, 2026)
+    - "IEEE Transactions on Systems, Man, and Cybernetics: Systems (2024 – 2026)"
+    - IEEE Transactions on Computational Social Systems (2025)
+    - Expert Systems with Applications (2025, 2026)
+    - Journal of the Royal Society Interface (2025, 2026)
+    - PLOS Computational Biology (2025)
+    - PLOS One (2022 – 2024)
+    - Scientific Reports (2025)
+    - The Journal of Supercomputing (2025)
+    - Environmental Impact Assessment Review (2024)
+    - Journal of Intelligent & Fuzzy Systems (2023)

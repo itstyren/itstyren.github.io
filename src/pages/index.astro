@@ -1,0 +1,327 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import PaperCard from '../components/PaperCard.astro';
+import { Content as About } from '../data/about.md';
+import { profile, news, selectedPapers, citations, md } from '../lib/data';
+import avatar from '../assets/avatar.jpg';
+
+const NEWS_SHOWN = 5;
+const recentNews = news.slice(0, NEWS_SHOWN);
+const olderNews = news.slice(NEWS_SHOWN);
+const scholarLink = profile.links.find((l) => l.url.includes('scholar.google'));
+---
+<Base>
+  <div class="container">
+    <section class="hero">
+      <Image class="avatar" src={avatar} alt={`Portrait of ${profile.name}`} width={480} height={480} widths={[160, 320, 480]}
+        sizes="160px" loading="eager" fetchpriority="high" />
+      <div class="intro">
+        <h1>{profile.name}</h1>
+        <p class="role">
+          {profile.role} ·
+          {profile.affiliation_url ? <a href={profile.affiliation_url}>{profile.affiliation}</a> : profile.affiliation}
+        </p>
+        <p class="tagline">{profile.tagline}</p>
+        <ul class="chips" aria-label="Research interests">
+          {profile.interests.map((t) => <li class="chip">{t}</li>)}
+        </ul>
+        <div class="links">
+          {profile.links.map((l) => (
+            <a class="icon-link" href={l.url} target={l.url.startsWith('http') ? '_blank' : undefined}
+              rel="noopener" title={l.label}>
+              <Icon name={l.icon} label={l.label} />
+            </a>
+          ))}
+          <a class="cv-btn" href="/cv/" target="_blank" rel="noopener">CV<Icon name="external" /></a>
+        </div>
+        {citations.total !== null && scholarLink && (
+          <p class="stats">
+            <a href={scholarLink.url} target="_blank" rel="noopener">
+              <span class="num">{citations.total.toLocaleString('en-GB')}</span> citations
+              {citations.h_index !== null && <> · h-index <span class="num">{citations.h_index}</span></>}
+            </a>
+            <span class="src"> on Google Scholar</span>
+          </p>
+        )}
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-h">
+      <h2 class="section-title" id="about-h">About</h2>
+      <div class="prose"><About /></div>
+    </section>
+
+    <section class="section" id="news" aria-labelledby="news-h">
+      <h2 class="section-title" id="news-h">News</h2>
+      <ul class="news">
+        {recentNews.map((n) => (
+          <li><time datetime={n.date}>{n.label}</time><span set:html={n.html} /></li>
+        ))}
+      </ul>
+      {olderNews.length > 0 && (
+        <details class="older">
+          <summary><Icon name="chevron" />Older news ({olderNews.length})</summary>
+          <ul class="news">
+            {olderNews.map((n) => (
+              <li><time datetime={n.date}>{n.label}</time><span set:html={n.html} /></li>
+            ))}
+          </ul>
+        </details>
+      )}
+    </section>
+
+    <section class="section" id="publications" aria-labelledby="pubs-h">
+      <h2 class="section-title" id="pubs-h">Selected Publications</h2>
+      {selectedPapers.map((p) => <PaperCard paper={p} />)}
+      <p class="all-pubs">
+        <span class="legend"><sup>*</sup> Corresponding author</span>
+        <a class="more-link" href="/publications/">All publications<Icon name="arrow" /></a>
+      </p>
+    </section>
+
+    <section class="section" id="education" aria-labelledby="edu-h">
+      <h2 class="section-title" id="edu-h">Education</h2>
+      <ol class="timeline">
+        {profile.education.map((e) => (
+          <li>
+            <span class="period">{e.period}</span>
+            <div>
+              <p class="what">{e.degree}</p>
+              <p class="where">{e.institution}</p>
+              {e.note && <p class="note" set:html={md(e.note)} />}
+            </div>
+          </li>
+        ))}
+      </ol>
+      {profile.visits.length > 0 && (
+        <>
+          <h3 class="sub">Research Visits</h3>
+          <ol class="timeline">
+            {profile.visits.map((v) => (
+              <li>
+                <span class="period">{v.period}</span>
+                <div>
+                  <p class="what">{v.role}</p>
+                  <p class="where">{v.institution}</p>
+                  {v.note && <p class="note" set:html={md(v.note)} />}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </>
+      )}
+    </section>
+
+    {profile.awards.length > 0 && (
+      <section class="section" id="awards" aria-labelledby="awards-h">
+        <h2 class="section-title" id="awards-h">Awards</h2>
+        <ol class="timeline">
+          {profile.awards.map((a) => (
+            <li>
+              <span class="period">{a.year}</span>
+              <div>
+                <p class="what">{a.url ? <a href={a.url}>{a.title}</a> : a.title}</p>
+                {a.org && <p class="where">{a.org}</p>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+
+    <section class="section" id="service" aria-labelledby="service-h">
+      <h2 class="section-title" id="service-h">Service</h2>
+      <dl class="service">
+        {profile.service.program_committee.length > 0 && (
+          <div><dt>Program Committee</dt><dd>{profile.service.program_committee.join(' · ')}</dd></div>
+        )}
+        {profile.service.editor.length > 0 && (
+          <div><dt>Editorial</dt><dd>{profile.service.editor.join(' · ')}</dd></div>
+        )}
+        {profile.service.reviewer.length > 0 && (
+          <div>
+            <dt>Reviewer</dt>
+            <dd><ul class="reviewer">{profile.service.reviewer.map((r) => <li>{r}</li>)}</ul></dd>
+          </div>
+        )}
+      </dl>
+    </section>
+  </div>
+</Base>
+
+<style>
+  /* ---------- hero ---------- */
+  .hero {
+    display: grid;
+    grid-template-columns: 10rem 1fr;
+    gap: 2.25rem;
+    align-items: start;
+    padding-top: 3.5rem;
+  }
+  .avatar {
+    width: 10rem;
+    height: 10rem;
+    object-fit: cover;
+    border-radius: 1.5rem;
+    box-shadow: var(--shadow);
+  }
+  .hero h1 { font-size: clamp(2rem, 5vw, 2.6rem); letter-spacing: -0.02em; }
+  .role { margin: 0.35rem 0 0; color: var(--text-2); font-weight: 500; }
+  .role a { color: inherit; text-decoration-color: var(--border-strong); }
+  .role a:hover { color: var(--accent); }
+  .tagline {
+    margin: 0.9rem 0 0;
+    font-family: var(--font-serif);
+    font-size: 1.12rem;
+    line-height: 1.55;
+    color: var(--text);
+    max-width: 36rem;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+  .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin-top: 1.15rem; }
+  .icon-link {
+    display: grid;
+    place-items: center;
+    width: 2.3rem;
+    height: 2.3rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text-2);
+    transition: color 0.15s, border-color 0.15s, transform 0.2s var(--ease);
+  }
+  .icon-link:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-1px); }
+  .icon-link :global(.icon) { width: 1.05rem; height: 1.05rem; }
+  .cv-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    height: 2.3rem;
+    padding: 0 1rem;
+    margin-left: 0.35rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.15s;
+  }
+  .cv-btn:hover { background: var(--accent-hover); color: var(--on-accent); }
+  .stats { margin: 0.9rem 0 0; font-size: 0.85rem; color: var(--muted); }
+  .stats a { color: var(--text-2); text-decoration: none; }
+  .stats a:hover { color: var(--accent); }
+  .num { font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+
+  @media (max-width: 40rem) {
+    .hero { grid-template-columns: 1fr; gap: 1.25rem; padding-top: 2rem; }
+    .avatar { width: 7.5rem; height: 7.5rem; border-radius: 1.25rem; }
+  }
+
+  /* ---------- news ---------- */
+  .news { margin: 0; padding: 0; list-style: none; }
+  .news li {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: 1rem;
+    padding: 0.55rem 0;
+    color: var(--text-2);
+    font-size: 0.95rem;
+  }
+  .news time {
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    padding-top: 0.1rem;
+    white-space: nowrap;
+  }
+  .older summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.5rem;
+    color: var(--accent);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+  }
+  .older summary::-webkit-details-marker { display: none; }
+  .older summary :global(.icon) { transition: transform 0.2s var(--ease); }
+  .older[open] summary :global(.icon) { transform: rotate(180deg); }
+  .older[open] summary { margin-bottom: 0.25rem; }
+  @media (max-width: 30rem) {
+    .news li { grid-template-columns: 1fr; gap: 0.1rem; }
+  }
+
+  /* ---------- publications ---------- */
+  .all-pubs {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+  .legend { color: var(--muted); font-size: 0.82rem; }
+  .legend sup { color: var(--accent); }
+
+  /* ---------- timelines ---------- */
+  .timeline { margin: 0; padding: 0; list-style: none; }
+  .timeline li {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 1rem;
+    padding: 0.6rem 0;
+  }
+  .period {
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-variant-numeric: tabular-nums;
+    padding-top: 0.08rem;
+  }
+  .what { margin: 0; font-weight: 600; color: var(--text); }
+  .where { margin: 0; color: var(--text-2); font-size: 0.95rem; }
+  .note { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.88rem; }
+  .sub {
+    margin: 1.6rem 0 0.4rem;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  @media (max-width: 30rem) {
+    .timeline li { grid-template-columns: 1fr; gap: 0.1rem; }
+  }
+
+  /* ---------- service ---------- */
+  .service { margin: 0; }
+  .service > div {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 1rem;
+    padding: 0.6rem 0;
+  }
+  .service dt { color: var(--muted); font-size: 0.88rem; padding-top: 0.08rem; }
+  .service dd { margin: 0; color: var(--text-2); }
+  .reviewer {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    columns: 2;
+    column-gap: 1.5rem;
+    font-size: 0.9rem;
+  }
+  .reviewer li { break-inside: avoid; padding: 0.12rem 0; }
+  @media (max-width: 40rem) {
+    .reviewer { columns: 1; }
+  }
+  @media (max-width: 30rem) {
+    .service > div { grid-template-columns: 1fr; gap: 0.2rem; }
+  }
+</style>
