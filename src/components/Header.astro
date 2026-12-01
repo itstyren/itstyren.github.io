@@ -1,0 +1,179 @@
+---
+import Icon from './Icon.astro';
+import { profile } from '../lib/data';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const nav = [
+  { href: '/', label: 'Home', hideOnPhone: true },
+  { href: '/publications/', label: 'Publications' },
+];
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href.replace(/\/$/, '')));
+---
+<header class="site-header">
+  <div class="container wide bar">
+    <a class="brand" href="/">{profile.name}</a>
+    <nav aria-label="Main">
+      <ul>
+        {nav.map((item) => (
+          <li class:list={{ 'hide-phone': item.hideOnPhone }}>
+            <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+          </li>
+        ))}
+        <li>
+          <a class="cv" href="/cv/" target="_blank" rel="noopener">CV<Icon name="external" class="ext" /></a>
+        </li>
+      </ul>
+      <button class="theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+        <Icon name="sun" class="sun" />
+        <Icon name="moon" class="moon" />
+      </button>
+    </nav>
+  </div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.theme-toggle');
+  const root = document.documentElement;
+  const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+  const current = () => (root.dataset.theme as 'light' | 'dark' | undefined) ?? (systemDark.matches ? 'dark' : 'light');
+  btn?.addEventListener('click', () => {
+    const next = current() === 'dark' ? 'light' : 'dark';
+    // Going back to what the system prefers: stop overriding it.
+    if (next === (systemDark.matches ? 'dark' : 'light')) {
+      delete root.dataset.theme;
+      try { localStorage.removeItem('theme'); } catch {}
+    } else {
+      root.dataset.theme = next;
+      try { localStorage.setItem('theme', next); } catch {}
+    }
+  });
+
+  // Deeper shadow once the page moves; reading-progress bar along the bottom edge.
+  const header = document.querySelector<HTMLElement>('.site-header')!;
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    header.classList.toggle('scrolled', window.scrollY > 4);
+    header.classList.toggle('has-progress', max > 200);
+    header.style.setProperty('--progress', String(max > 0 ? Math.min(1, window.scrollY / max) : 0));
+  };
+  const request = () => {
+    if (!queued) { queued = true; requestAnimationFrame(update); }
+  };
+  update();
+  window.addEventListener('scroll', request, { passive: true });
+  window.addEventListener('resize', request, { passive: true });
+  // Content height changes (opening "Older news", abstracts) also move the bar.
+  new ResizeObserver(request).observe(document.body);
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--header-bg);
+    backdrop-filter: saturate(1.4) blur(14px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--header-shadow);
+    transition: box-shadow 0.25s ease;
+  }
+  .site-header.scrolled { box-shadow: var(--header-shadow-scrolled); }
+
+  .progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .has-progress.scrolled .progress { opacity: 1; }
+  .progress span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 55%, transparent), var(--accent));
+    transform: scaleX(var(--progress, 0));
+    transform-origin: 0 50%;
+    border-radius: 0 2px 2px 0;
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    height: 3.75rem;
+  }
+
+  .brand {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  nav { display: flex; align-items: center; gap: 0.25rem; }
+  ul { display: flex; gap: 0.1rem; margin: 0; padding: 0; list-style: none; }
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15rem;
+    padding: 0.4rem 0.7rem;
+    border-radius: var(--radius-sm);
+    color: var(--text-2);
+    font-size: 0.92rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.15s, background-color 0.15s;
+  }
+  nav a:hover { color: var(--text); background: var(--surface-2); }
+  nav a[aria-current='page'] { color: var(--accent); }
+  .ext { width: 0.85em; height: 0.85em; opacity: 0.7; }
+  nav a.cv {
+    margin-left: 0.3rem;
+    padding: 0.3rem 0.85rem 0.3rem 0.95rem;
+    border: 1px solid var(--accent-line);
+    border-radius: 999px;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  nav a.cv:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  nav a.cv .ext { opacity: 1; }
+
+  .theme-toggle {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-left: 0.25rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text-2);
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
+  .theme-toggle :global(.icon) { width: 1.05rem; height: 1.05rem; grid-area: 1 / 1; }
+  .theme-toggle :global(.moon) { display: none; }
+  :global(:root[data-theme='dark']) .theme-toggle :global(.sun) { display: none; }
+  :global(:root[data-theme='dark']) .theme-toggle :global(.moon) { display: block; }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .theme-toggle :global(.sun) { display: none; }
+    :global(:root:not([data-theme='light'])) .theme-toggle :global(.moon) { display: block; }
+  }
+
+  @media (max-width: 30rem) {
+    .hide-phone { display: none; }
+    nav a { padding-inline: 0.55rem; }
+    nav a.cv { padding-inline: 0.75rem; margin-left: 0.15rem; }
+  }
+</style>

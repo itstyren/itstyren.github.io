@@ -1,0 +1,35 @@
+---
+// Inline SVG icons. Line icons come from Lucide (ISC), brand marks from Simple Icons (CC0).
+import * as lucide from 'lucide-static';
+import { siGithub, siX, siOrcid, siGooglescholar, siArxiv } from 'simple-icons';
+
+interface Props { name: string; class?: string; label?: string; }
+const { name, class: cls = '', label } = Astro.props;
+
+const line: Record<string, string> = {
+  mail: lucide.Mail, scholar: lucide.GraduationCap, sun: lucide.Sun, moon: lucide.Moon,
+  pdf: lucide.FileText, code: lucide.Code, copy: lucide.Copy, check: lucide.Check,
+  cite: lucide.Quote, search: lucide.Search, arrow: lucide.ArrowRight, external: lucide.ArrowUpRight,
+  paper: lucide.BookOpen, slides: lucide.Presentation, award: lucide.Award, link: lucide.Link,
+  chevron: lucide.ChevronDown, abstract: lucide.AlignLeft, location: lucide.MapPin,
+};
+const brand: Record<string, string> = {
+  github: siGithub.path, x: siX.path, orcid: siOrcid.path, gscholar: siGooglescholar.path, arxiv: siArxiv.path,
+  linkedin:
+    'M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.36h-4v-4.75c0-1.13-.02-2.59-1.58-2.59-1.58 0-1.82 1.23-1.82 2.5v4.84h-4z',
+};
+
+let inner = '';
+let mode: 'line' | 'fill' = 'line';
+if (line[name]) inner = line[name].replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+else if (brand[name]) { inner = `<path d="${brand[name]}"/>`; mode = 'fill'; }
+else throw new Error(`Unknown icon "${name}"`);
+---
+{mode === 'line' ? (
+  <svg class:list={['icon', cls]} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+    stroke-linecap="round" stroke-linejoin="round" aria-hidden={label ? undefined : 'true'}
+    role={label ? 'img' : undefined} aria-label={label} set:html={inner} />
+) : (
+  <svg class:list={['icon', cls]} viewBox="0 0 24 24" fill="currentColor"
+    aria-hidden={label ? undefined : 'true'} role={label ? 'img' : undefined} aria-label={label} set:html={inner} />
+)}

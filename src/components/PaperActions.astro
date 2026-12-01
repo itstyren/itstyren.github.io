@@ -1,0 +1,148 @@
+---
+import Icon from './Icon.astro';
+import type { Paper } from '../lib/data';
+interface Props { paper: Paper; idPrefix?: string; }
+const { paper, idPrefix = '' } = Astro.props;
+const id = `${idPrefix}${paper.key}`;
+const scholarUrl = (title: string) =>
+  `https://scholar.google.com/scholar?q=${encodeURIComponent(`"${title}"`)}`;
+---
+<div class="actions">
+  {paper.link && <a class="pill" href={paper.link} target="_blank" rel="noopener"><Icon name="paper" />Paper</a>}
+  {paper.pdf && <a class="pill" href={paper.pdf} target="_blank" rel="noopener"><Icon name="pdf" />PDF</a>}
+  {paper.arxiv && paper.link !== `https://arxiv.org/abs/${paper.arxiv}` && (
+    <a class="pill" href={`https://arxiv.org/abs/${paper.arxiv}`} target="_blank" rel="noopener"><Icon name="arxiv" />arXiv</a>
+  )}
+  {paper.code && <a class="pill" href={paper.code} target="_blank" rel="noopener"><Icon name="code" />Code</a>}
+  {paper.slides && <a class="pill" href={paper.slides} target="_blank" rel="noopener"><Icon name="slides" />Slides</a>}
+  {paper.abstract && (
+    <button class="pill" type="button" data-toggle={`abs-${id}`} aria-expanded="false" aria-controls={`abs-${id}`}>
+      <Icon name="abstract" />Abstract
+    </button>
+  )}
+  <button class="pill" type="button" data-toggle={`bib-${id}`} aria-expanded="false" aria-controls={`bib-${id}`}>
+    <Icon name="cite" />Cite
+  </button>
+  {paper.citations !== undefined && paper.citations > 0 && (
+    <a class="cited" href={scholarUrl(paper.title)} target="_blank" rel="noopener" title="Citations on Google Scholar">
+      Cited by {paper.citations}
+    </a>
+  )}
+</div>
+
+{paper.abstract && (
+  <div class="panel" id={`abs-${id}`} hidden>
+    <p>{paper.abstract}</p>
+  </div>
+)}
+<div class="panel bib" id={`bib-${id}`} hidden>
+  <button class="copy" type="button" data-copy={`bibtext-${id}`}>
+    <Icon name="copy" class="i-copy" /><Icon name="check" class="i-done" /><span>Copy</span>
+  </button>
+  <pre id={`bibtext-${id}`}>{paper.bibtex}</pre>
+</div>
+
+<script>
+  document.addEventListener('click', async (e) => {
+    const target = e.target as HTMLElement;
+    const toggle = target.closest<HTMLButtonElement>('[data-toggle]');
+    if (toggle) {
+      const panel = document.getElementById(toggle.dataset.toggle!);
+      if (!panel) return;
+      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      // One panel at a time per paper: close the sibling panel if it is open.
+      toggle.parentElement?.querySelectorAll<HTMLButtonElement>('[data-toggle][aria-expanded="true"]').forEach((b) => {
+        if (b !== toggle) {
+          b.setAttribute('aria-expanded', 'false');
+          document.getElementById(b.dataset.toggle!)?.setAttribute('hidden', '');
+        }
+      });
+      toggle.setAttribute('aria-expanded', String(open));
+      panel.toggleAttribute('hidden', !open);
+      return;
+    }
+    const copy = target.closest<HTMLButtonElement>('[data-copy]');
+    if (copy) {
+      const text = document.getElementById(copy.dataset.copy!)?.textContent ?? '';
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(document.getElementById(copy.dataset.copy!)!);
+        const sel = window.getSelection();
+        sel?.removeAllRanges();
+        sel?.addRange(range);
+        return;
+      }
+      const label = copy.querySelector('span');
+      copy.classList.add('done');
+      if (label) label.textContent = 'Copied';
+      setTimeout(() => {
+        copy.classList.remove('done');
+        if (label) label.textContent = 'Copy';
+      }, 1600);
+    }
+  });
+</script>
+
+<style>
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.7rem;
+  }
+  .cited {
+    margin-left: 0.2rem;
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-decoration: none;
+    font-variant-numeric: tabular-nums;
+  }
+  .cited:hover { color: var(--accent); }
+
+  .panel {
+    position: relative;
+    margin-top: 0.75rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    color: var(--text-2);
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+  .panel[hidden] { display: none; }
+  .bib pre {
+    margin: 0;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    line-height: 1.55;
+    white-space: pre;
+    color: var(--text);
+  }
+  .copy {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.2rem 0.55rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text-2);
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .copy:hover { color: var(--accent); border-color: var(--accent); }
+  .copy :global(.i-done) { display: none; }
+  .copy.done { color: var(--accent); border-color: var(--accent); }
+  .copy.done :global(.i-copy) { display: none; }
+  .copy.done :global(.i-done) { display: inline; }
+</style>

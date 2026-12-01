@@ -1,0 +1,20 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# logs and env
+npm-debug.log*
+.env
+.env.*
+
+# editors / OS
+.DS_Store
+.vscode/
+.idea/
+
+# python
+__pycache__/
+.venv/

@@ -1,0 +1,18 @@
+---
+// tyren.page/cv/ always points at the current CV; change `cv` in profile.yaml to move it.
+import { profile } from '../lib/data';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CV · {profile.name}</title>
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={`0; url=${profile.cv}`} />
+    <link rel="canonical" href={profile.cv} />
+  </head>
+  <body>
+    <p>Opening the CV of {profile.name}… <a href={profile.cv}>Continue to the CV</a>.</p>
+  </body>
+</html>
