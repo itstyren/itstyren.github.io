@@ -29,6 +29,8 @@ const redirects = {
   '/portfolio': '/',
   '/year-archive': '/',
   '/talkmap.html': '/',
+  // The LERC project page is its own Pages repo (itstyren/lerc), renamed from LERC-project-page.
+  '/LERC-project-page': '/lerc/',
   ...Object.fromEntries(
     Object.entries(oldPaperPages).map(([old, key]) => [`/publication/${old}`, `/publications/#${key}`]),
   ),
