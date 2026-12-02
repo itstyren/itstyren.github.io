@@ -29,6 +29,7 @@ Paste the BibTeX entry into `papers.bib` (Google Scholar, the publisher or `curl
   arxiv         = {2502.01971},
   pdf           = {https://...},
   code          = {https://github.com/...},
+  website       = {/lerc/},           % project page, shown as a "Project page" button
 ```
 
 These fields are left out of the BibTeX that visitors copy with **Cite**. A typo in a field or a missing file stops the build with a message saying which entry is wrong.

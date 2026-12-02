@@ -89,7 +89,7 @@ export type Topic = keyof typeof TOPICS;
 /** Fields used only by this site; left out of the BibTeX that visitors copy. */
 const SITE_ONLY = new Set([
   'abbr', 'topic', 'selected', 'tldr', 'preview', 'corresponding', 'arxiv', 'pdf', 'code',
-  'slides', 'video', 'poster', 'data', 'scholar_id', 'abstract', 'note_site',
+  'slides', 'video', 'poster', 'data', 'scholar_id', 'abstract', 'note_site', 'website',
 ]);
 
 const previews = import.meta.glob<ImageMetadata>('../assets/papers/*', { eager: true, import: 'default' });
@@ -110,6 +110,7 @@ export interface Paper {
   pdf?: string;
   code?: string;
   slides?: string;
+  website?: string;
   abstract?: string;
   tldr?: string;
   topic?: Topic;
@@ -178,6 +179,7 @@ function toPaper(e: ReturnType<typeof parseBib>[number], index: number): Paper &
     pdf: f.pdf,
     code: f.code,
     slides: f.slides,
+    website: f.website,
     abstract: f.abstract,
     tldr: f.tldr,
     topic: f.topic as Topic | undefined,

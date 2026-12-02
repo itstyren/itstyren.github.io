@@ -1,7 +1,8 @@
 % Publications of Tianyu Ren.
 % Standard BibTeX fields are shown in the citation and copied with 'Cite'.
 % Site-only fields (not copied): abbr, topic, selected, tldr, preview,
-%   corresponding, arxiv, pdf, code, slides, scholar_id.
+%   corresponding, arxiv, pdf, code, slides, website, scholar_id.
+%   website: the paper's project page, shown as a 'Project page' button.
 %   topic: marl | egt | decision
 
 @article{zhou2021low,
@@ -230,4 +231,16 @@
   url         = {https://scholar.google.com/citations?view_op=view_citation&hl=en&user=lTEUrcIAAAAJ&citation_for_view=lTEUrcIAAAAJ:4DMP91E08xMC},
   abbr        = {PhD Thesis},
   topic       = {marl}
+}
+
+@inproceedings{ren2027learning,
+  title       = {Learning to Cooperate with Emergent Reputation and Consequence Reasoning},
+  author      = {Ren, Tianyu and Yao, Xuan and He, Yujie and Zeng, Xiao-Jun and Santos, Fernando P.},
+  booktitle   = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year        = {2027},
+  abstract    = {Indirect reciprocity provides a theoretical foundation for understanding the emergence of cooperation, wherein individuals build reputations to facilitate future interactions. Recent work has applied reinforcement learning with reputations to study norm-compliance dynamics, but existing approaches remain limited by their dependence on predetermined norms. This restricts their applicability in realistic settings with private assessments, underspecified norms, and heterogeneous environments. We present Learning with Emergent Reputation and Consequence Reasoning (LERC), a framework that enables agents to jointly learn norms and behavioural strategies from interaction experience. In LERC, agents anticipate how their actions influence future reputational responses and downstream interactions, capturing the feedback between behaviour and social evaluation through consequence-aware reasoning. An attention-based representation further supports context-sensitive reputation assignment. Analytically, we prove that consequence-aware reasoning enlarges the basin of attraction for cooperative equilibria once reputations stabilise. Empirically, LERC outperforms norm-based methods and recent baselines, achieving context-sensitive evaluation and sustained cooperation. These findings show that reputation-based cooperation can emerge in learning agents without centralised coordination or predefined norms.},
+  abbr        = {AAAI},
+  topic       = {marl},
+  website     = {/lerc/},
+  tldr        = {We propose LERC, a framework in which agents jointly learn reputation norms and behavioural strategies through consequence-aware reasoning, sustaining cooperation without predefined norms.}
 }

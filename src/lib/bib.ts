@@ -14,7 +14,7 @@ export interface BibEntry {
 export class BibError extends Error {}
 
 /** Fields kept as written: names are split later, links must not be touched. */
-const VERBATIM = new Set(['author', 'editor', 'url', 'doi', 'pdf', 'code', 'slides', 'video', 'poster', 'data', 'preview', 'arxiv', 'scholar_id']);
+const VERBATIM = new Set(['author', 'editor', 'url', 'doi', 'pdf', 'code', 'slides', 'video', 'poster', 'data', 'preview', 'arxiv', 'scholar_id', 'website']);
 
 function lineOf(src: string, pos: number) {
   return src.slice(0, pos).split('\n').length;

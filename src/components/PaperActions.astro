@@ -13,6 +13,7 @@ const scholarUrl = (title: string) =>
   {paper.arxiv && paper.link !== `https://arxiv.org/abs/${paper.arxiv}` && (
     <a class="pill" href={`https://arxiv.org/abs/${paper.arxiv}`} target="_blank" rel="noopener"><Icon name="arxiv" />arXiv</a>
   )}
+  {paper.website && <a class="pill" href={paper.website}><Icon name="website" />Project page</a>}
   {paper.code && <a class="pill" href={paper.code} target="_blank" rel="noopener"><Icon name="code" />Code</a>}
   {paper.slides && <a class="pill" href={paper.slides} target="_blank" rel="noopener"><Icon name="slides" />Slides</a>}
   {paper.abstract && (
