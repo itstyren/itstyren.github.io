@@ -21,7 +21,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tyren.page/lerc/">
   <meta property="og:title" content="Learning to Cooperate with Emergent Reputation and Consequence Reasoning">
-  <meta property="og:description" content="LERC lets reinforcement-learning agents jointly learn reputation norms and strategies through consequence-aware reasoning. AAAI 2027.">
+  <meta property="og:description" content="LERC lets reinforcement-learning agents jointly learn reputation assessment rules and behavioural strategies through consequence-aware reasoning. AAAI 2027.">
   <meta property="og:image" content="https://tyren.page/lerc/static/img/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -43,7 +43,7 @@
     "@context": "https://schema.org",
     "@type": "ScholarlyArticle",
     "headline": "Learning to Cooperate with Emergent Reputation and Consequence Reasoning",
-    "description": "LERC lets reinforcement-learning agents jointly learn reputation norms and strategies through consequence-aware reasoning, sustaining cooperation without predefined norms.",
+    "description": "LERC lets reinforcement-learning agents jointly learn reputation assessment rules and behavioural strategies through consequence-aware reasoning, sustaining cooperation without predefined norms.",
     "author": [
       {
         "@type": "Person",
@@ -105,7 +105,7 @@
       "social norms",
       "cooperation"
     ],
-    "abstract": "Indirect reciprocity provides a theoretical foundation for understanding the emergence of cooperation, wherein individuals build reputations to facilitate future interactions. Recent work has applied reinforcement learning with reputations to study norm-compliance dynamics, but existing approaches remain limited by their dependence on predetermined norms. This restricts their applicability in realistic settings with private assessments, underspecified norms, and heterogeneous environments. We present Learning with Emergent Reputation and Consequence Reasoning (LERC), a framework that enables agents to jointly learn norms and behavioural strategies from interaction experience. In LERC, agents anticipate how their actions influence future reputational responses and downstream interactions, capturing the feedback between behaviour and social evaluation through consequence-aware reasoning. An attention-based representation further supports context-sensitive reputation assignment. Analytically, we prove that consequence-aware reasoning enlarges the basin of attraction for cooperative equilibria once reputations stabilise. Empirically, LERC outperforms norm-based methods and recent baselines, achieving context-sensitive evaluation and sustained cooperation. These findings show that reputation-based cooperation can emerge in learning agents without centralised coordination or predefined norms.",
+    "abstract": "Indirect reciprocity provides a theoretical foundation for cooperation, wherein individuals build reputations that shape future interactions. Recent work applies reinforcement learning with reputations to study norm-compliance dynamics, but depends on predetermined norms, restricting applicability in realistic settings with private assessment, underspecified norms, and heterogeneous environments. We present Learning with Emergent Reputation and Consequence Reasoning (LERC), a framework in which agents jointly learn reputation assessment rules and behavioural strategies from interaction experience. LERC agents anticipate how their actions influence future reputational responses and downstream interactions, capturing the feedback between behaviour and social evaluation through consequence-aware reasoning, while an attention-based representation supports context-sensitive reputation assignment. Analytically, we prove that consequence-aware reasoning enlarges the basin of attraction for cooperative equilibria once reputations stabilise. Empirically, LERC outperforms recent baselines, achieving context-sensitive evaluation and sustained cooperation. Reputation-based cooperation can therefore emerge in learning agents under decentralised execution and without predefined norms.",
     "mainEntity": {
       "@type": "WebPage",
       "@id": "https://tyren.page/lerc/"
@@ -214,7 +214,7 @@
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified">
           <p style="text-wrap: pretty;">
-            Indirect reciprocity provides a theoretical foundation for understanding the emergence of cooperation, wherein individuals build reputations to facilitate future interactions. Recent work has applied reinforcement learning with reputations to study norm-compliance dynamics, but existing approaches remain limited by their dependence on predetermined norms. This restricts their applicability in realistic settings with private assessments, underspecified norms, and heterogeneous environments. We present <strong>L</strong>earning with <strong>E</strong>mergent <strong>R</strong>eputation and <strong>C</strong>onsequence Reasoning (<strong>LERC</strong>), a framework that enables agents to jointly learn norms and behavioural strategies from interaction experience. In LERC, agents anticipate how their actions influence future reputational responses and downstream interactions, capturing the feedback between behaviour and social evaluation through consequence-aware reasoning. An attention-based representation further supports context-sensitive reputation assignment. Analytically, we prove that consequence-aware reasoning enlarges the basin of attraction for cooperative equilibria once reputations stabilise. Empirically, LERC outperforms norm-based methods and recent baselines, achieving context-sensitive evaluation and sustained cooperation. These findings show that reputation-based cooperation can emerge in learning agents without centralised coordination or predefined norms.
+            Indirect reciprocity provides a theoretical foundation for cooperation, wherein individuals build reputations that shape future interactions. Recent work applies reinforcement learning with reputations to study norm-compliance dynamics, but depends on predetermined norms, restricting applicability in realistic settings with private assessment, underspecified norms, and heterogeneous environments. We present <strong>L</strong>earning with <strong>E</strong>mergent <strong>R</strong>eputation and <strong>C</strong>onsequence Reasoning (<strong>LERC</strong>), a framework in which agents jointly learn reputation assessment rules and behavioural strategies from interaction experience. LERC agents anticipate how their actions influence future reputational responses and downstream interactions, capturing the feedback between behaviour and social evaluation through consequence-aware reasoning, while an attention-based representation supports context-sensitive reputation assignment. Analytically, we prove that consequence-aware reasoning enlarges the basin of attraction for cooperative equilibria once reputations stabilise. Empirically, LERC outperforms recent baselines, achieving context-sensitive evaluation and sustained cooperation. Reputation-based cooperation can therefore emerge in learning agents under decentralised execution and without predefined norms.
           </p>
         </div>
       </div>
@@ -229,7 +229,7 @@
 <section class="section" id="environments">
   <div class="container is-max-fullhd training-environments-container">
     <h2 class="title is-3 has-text-centered">Training Environments</h2>
-    <p class="has-text-centered mb-5">LERC is evaluated on below social dilemma environments that capture different cooperation challenges.</p>
+    <p class="has-text-centered mb-5">LERC is evaluated on three social dilemma environments that capture different cooperation challenges.</p>
     <div class="columns is-variable is-5 training-environments-grid">
       <div class="column is-one-third-desktop has-text-centered">
         <div class="training-environment-card">
@@ -240,7 +240,7 @@
             <div class="tags is-centered">
               <span class="tag is-info is-light is-rounded">Prisoner's Dilemma</span>
               <span class="tag is-info is-light is-rounded">Stag Hunt</span>
-              <span class="tag is-info is-light is-rounded">Chicken Game</span>
+              <span class="tag is-info is-light is-rounded">Snowdrift</span>
               <span class="tag is-info is-light is-rounded">Group Interaction</span>
             </div>
           </div>
@@ -285,7 +285,7 @@
     <h2 class="title is-3 has-text-centered">Analytical Support for Consequence Reasoning</h2>
     <div class="content">
       <p style="text-align:justify">
-        We provide analytical support for consequence reasoning with three competing strategies: unconditional cooperation, unconditional defection and reputation-based discrimination. At the reputation fixed point, the reputation update admits a unique limit under any initial aggregate reputation (Theorem 4.2). Building on this convergence result, consequence-aware reasoning with <em>&omega;</em> &gt; 0 enlarges the basin of attraction for the cooperative equilibrium (Corollary 4.3). In contrast, the reputation-only baseline with <em>&omega;</em> = 0 converges to full defection. The simplex visualisations below show this mechanism under the image-score norm.
+        We provide analytical support for consequence reasoning with three competing strategies: unconditional cooperation, unconditional defection and reputation-based discrimination. At the reputation fixed point, the reputation update admits a unique limit under any initial aggregate reputation (Theorem 2). Building on this convergence result, consequence-aware reasoning for large enough <em>&omega;</em> enlarges the basin of attraction for the cooperative equilibrium (Corollary 3). In contrast, the reputation-only baseline with <em>&omega;</em> = 0 converges to full defection. The simplex visualisations below show this mechanism under the image-score norm.
       </p>
     </div>
     <div class="columns is-variable is-4 is-vcentered mt-3">
@@ -345,7 +345,7 @@
       </div>
       <div class="column is-half">
         <img class="zoomable" src="static/img/matrix_overall_right.webp" alt="Learning curves and baseline comparison in matrix game" style="max-width:100%; border-radius:6px;" loading="lazy"/>
-        <p class="is-size-7 has-text-grey mt-2" style="text-align:justify">Learning curves for selected payoff settings showing stable cooperation growth, and performance comparison against fixed-norm variants (RL-SS, RL-IS, RL-SH).</p>
+        <p class="is-size-7 has-text-grey mt-2" style="text-align:justify">Learning curves for selected payoff settings showing stable cooperation growth, and performance comparison against fixed-norm variants (RL-IS, RL-SS, RL-SJ, RL-SH).</p>
       </div>
     </div>
 
@@ -466,11 +466,11 @@
     <!-- Coin Game Results -->
     <h3 class="title is-4 mt-6">Coin Game</h3>
     <p style="text-align:justify" class="mb-4">
-      LERC outperforms all baselines in the coin game, achieving over 70% own-coin collection ratio, slightly higher than Adalign. LOLA reaches around 60%, while other baselines, including the reputation-based method LR2, IPPO and COMA, fail to sustain cooperative behaviour. LERC maintains its advantage when scaled to larger grids and more agents, validating the robustness of reputation-based coordination under increased complexity.
+      LERC outperforms all baselines in the coin game, achieving over 70% own-coin collection ratio, slightly higher than AdAlign. LOLA reaches around 60%, while other baselines, including the reputation-based method LR2, IPPO and COMA, fail to sustain cooperative behaviour. With more agents and larger arenas, episode reward alone cannot separate cooperative from exploitative play, since larger arenas supply more coins and reward indiscriminate collection.
     </p>
     <div class="mb-4">
       <img class="zoomable" src="static/img/coin_overall_performance.webp" alt="Coin game learning curves: LERC vs LOLA, COMA, IPPO" style="max-width:100%; border-radius:6px;" loading="lazy"/>
-      <p class="is-size-7 has-text-grey mt-2 has-text-centered">Own-coin ratio, episode reward, and total coins collected over training. LERC consistently leads across all metrics.</p>
+      <p class="is-size-7 has-text-grey mt-2 has-text-centered">Learning curves in the coin game. (a) Proportion of own coins collected, (b) Episode reward per agent and (c) Coins collected per episode by both agents. (d) Performance comparison in two extended coin game variants.</p>
     </div>
     <div class="mt-4 mb-5">
       <p class="academic-caption">Comparison performance in coin game under various punishment level (<em>P<sub>pen</sub></em>).</p>
@@ -635,10 +635,10 @@
       <div class="column is-6" style="display:flex; flex-direction:column; justify-content:center;">
         <div class="content" style="font-size:0.95rem; line-height:1.7; color:#3a3a3a; text-align:justify;">
           <p>
-            To assess cross-strategy robustness, we conduct a full pairwise league evaluation in the coin game. Each policy is paired with every other policy across seeds and evaluation episodes. Each cell reports two episode rewards: the upper value for the row agent and the lower value for the column agent. Blue shading denotes positive reward and red shading denotes negative reward.
+            To assess cross-strategy robustness, we conduct a full pairwise league evaluation in the coin game. Each policy is paired with every other policy across seeds and evaluation episodes. Each cell reports two episode rewards: the lower value for the row agent and the upper value for the column agent. Blue shading denotes positive reward and red shading denotes negative reward.
           </p>
           <p>
-            LERC shows the strongest league performance. In self-play, it attains the highest mutual reward, indicating stable cooperation between two LERC agents. Against heterogeneous partners, LERC keeps positive rewards in most pairings and is the only policy that achieves positive joint reward when paired with IPPO. It also remains clearly positive against LOLA and COMA. These results indicate that LERC resists exploitation while maintaining cooperative collection behaviour across the league.
+            LERC shows the strongest league performance. In self-play, it attains the highest mutual reward, indicating stable cooperation between two LERC agents. Against heterogeneous partners, LERC keeps positive rewards in most pairings and is the only policy that achieves a clearly positive joint reward when paired with IPPO. It also remains clearly positive against LOLA and COMA. Every method obtains its highest joint reward when it is paired with LERC.
           </p>
         </div>
       </div>
@@ -652,7 +652,7 @@
                loading="lazy">
         </figure>
         <p class="is-size-7 has-text-grey mt-2" style="text-align:justify; width:85%;">
-          Full pairwise league evaluation among LERC and baseline policies in the coin game. Each cell reports two episode rewards: the upper value for the row agent and the lower value for the column agent. Blue and red shading indicate positive and negative rewards. Values are averaged over 10 seeds with 10 evaluation episodes per pairing.
+          Full pairwise league evaluation among LERC and baseline policies in the coin game. Each cell reports two episode rewards: the lower value for the row agent and the upper value for the column agent. Blue and red shading indicate positive and negative rewards. Values are averaged over 10 seeds with 10 evaluation episodes per pairing.
         </p>
       </div>
 
@@ -678,7 +678,7 @@
       <div class="column is-7" style="display:flex; flex-direction:column; justify-content:center;">
         <div class="content" style="font-size:0.95rem; line-height:1.7; color:#3a3a3a; text-align:justify;">
           <p>
-            We validate LERC in Commons Harvest Open, reporting episode reward normalised via min-max scaling between random agent and highest exploiter performance, alongside the Gini coefficient to measure payoff distribution among agents in apple collection. Results indicate that LERC not only promotes efficient resource harvesting but also maintains equitable payoff distribution.
+            We validate LERC in Commons Harvest Open, reporting episode reward normalised via min-max scaling between random agent and highest exploiter performance, alongside the Gini coefficient to measure payoff distribution among agents in apple collection. LERC attains a reward level with AdAlign's and above the rest at a Gini between AdAlign and LR2.
           </p>
         </div>
       </div>
@@ -742,7 +742,7 @@
     </style>
     <h3 class="title is-4 mt-6">Ablation Studies</h3>
     <p style="text-align:justify" class="mb-2">
-      We isolate the contribution of each LERC component by training four reduced variants. CR removes the interaction measure, IM removes consequence reasoning, CR-IM replaces the attention head with a generic action evaluation module, and Repu drops both consequence reasoning and structured evaluation. Across matrix games and the coin game, removing any component degrades performance, with the attention mechanism proving critical for context-sensitive evaluation.
+      We isolate the contribution of each LERC component by training four reduced variants. CR removes the interaction measure, IM removes consequence reasoning, CR-IM replaces the attention head with standard pooling, and Repu drops both consequence reasoning and structured evaluation. Across matrix games and the coin game, removing any component degrades performance, with the attention mechanism proving critical for context-sensitive evaluation.
     </p>
     <div class="ablation-wide">
       <div class="columns is-variable is-5 is-vcentered">
