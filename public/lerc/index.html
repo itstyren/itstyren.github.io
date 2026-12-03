@@ -192,11 +192,11 @@
         <div class="column is-4">
           <h2 class="title is-4" style="margin-bottom:0.75rem;">Framework Overview</h2>
           <div class="content" style="font-size:1rem; line-height:1.65; color:#3a3a3a; text-align:justify;">
-            <p><strong>Behaviour Policy.</strong> Each agent anticipates how locally observable agents may respond to its actions and folds the resulting return into a consequence-aware value estimate, so choices account for future social responses as well as immediate reward.</p>
+            <p><strong>Behaviour Policy.</strong> Through consequence reasoning, each agent anticipates how locally observable agents may respond to its actions and folds the resulting return into its value estimate, so choices account for future social responses as well as immediate reward.</p>
 
-            <p><strong>Evaluation Policy.</strong> A self-attention module over interaction histories assigns private reputations to observed agents. A counterfactual social-relationship (SR) measure then decomposes each agent's interaction-specific value contribution and grounds reputation assignment in interaction outcomes.</p>
+            <p><strong>Evaluation Policy.</strong> A self-attention module over interaction histories assigns private reputations to observed agents. The interaction measure then uses a counterfactual baseline to decompose each agent's value contribution and grounds reputation assignment in interaction outcomes.</p>
 
-            <p><strong>Joint Optimisation.</strong> The two policies are trained in a coupled loop with online cross-validation, keeping reputation estimates aligned with evolving strategies and supporting cooperative emergence without predefined social norms.</p>
+            <p><strong>Joint Optimisation.</strong> The two policies are trained in a coupled loop. Under an online cross-validation scheme, the evaluation policy is updated on the most recent trajectory, so reputation estimates track evolving strategies.</p>
           </div>
         </div>
 
@@ -229,16 +229,15 @@
 <section class="section" id="environments">
   <div class="container is-max-fullhd training-environments-container">
     <h2 class="title is-3 has-text-centered">Training Environments</h2>
-    <p class="has-text-centered mb-5">LERC is evaluated on three social dilemma environments that capture different cooperation challenges.</p>
+    <p class="has-text-centered mb-5">LERC is evaluated on three social dilemma environments of increasing complexity.</p>
     <div class="columns is-variable is-5 training-environments-grid">
       <div class="column is-one-third-desktop has-text-centered">
         <div class="training-environment-card">
           <img class="zoomable" src="static/img/ipd_env.webp" alt="Iterated Prisoner's Dilemma environment" style="max-width:100%; height:220px; object-fit:contain; border-radius:6px;" loading="lazy"/>
-          <p class="mt-3 training-environment-description" style="text-align:justify"><strong>Iterated Matrix Game.</strong> Agents repeatedly choose to cooperate or defect. Mutual cooperation yields the highest collective payoff, but individual incentives favour defection. We evaluate beyond pairwise interactions, extending to N-agent group settings across multiple social dilemma structures to test generalisation of emergent cooperation.</p>
+          <p class="mt-3 training-environment-description" style="text-align:justify"><strong>Iterated Matrix Game.</strong> Agents repeatedly choose to cooperate or defect. Mutual cooperation yields the highest collective payoff, but individual incentives favour defection. Main results are on the Prisoner's Dilemma.</p>
           <div class="training-environment-settings">
             <p class="is-size-7 has-text-grey mt-3 mb-1">Additional experimental settings:</p>
             <div class="tags is-centered">
-              <span class="tag is-info is-light is-rounded">Prisoner's Dilemma</span>
               <span class="tag is-info is-light is-rounded">Stag Hunt</span>
               <span class="tag is-info is-light is-rounded">Snowdrift</span>
               <span class="tag is-info is-light is-rounded">Group Interaction</span>
@@ -249,7 +248,7 @@
       <div class="column is-one-third-desktop has-text-centered">
         <div class="training-environment-card">
           <img class="zoomable" src="static/img/coin_env.webp" alt="Coin Game environment" style="max-width:100%; height:220px; object-fit:contain; border-radius:6px;" loading="lazy"/>
-          <p class="mt-3 training-environment-description" style="text-align:justify"><strong>Coin Game.</strong> Agents navigate a grid to collect coins of their own colour while avoiding collecting the opponent's coins. We also scale this testbed beyond the standard two-agent setting to larger grids and more agents, assessing the robustness of reputation-based coordination under increased spatial and social complexity.</p>
+          <p class="mt-3 training-environment-description" style="text-align:justify"><strong>Coin Game.</strong> Agents navigate a grid on which coloured coins spawn randomly. Collecting a same-colour coin yields a reward while collecting another agent's coin penalises that agent, so greedy play returns zero overall.</p>
           <div class="training-environment-settings">
             <p class="is-size-7 has-text-grey mt-3 mb-1">Additional experimental settings:</p>
             <div class="tags is-centered">
@@ -285,24 +284,21 @@
     <h2 class="title is-3 has-text-centered">Analytical Support for Consequence Reasoning</h2>
     <div class="content">
       <p style="text-align:justify">
-        We provide analytical support for consequence reasoning with three competing strategies: unconditional cooperation, unconditional defection and reputation-based discrimination. At the reputation fixed point, the reputation update admits a unique limit under any initial aggregate reputation (Theorem 2). Building on this convergence result, consequence-aware reasoning for large enough <em>&omega;</em> enlarges the basin of attraction for the cooperative equilibrium (Corollary 3). In contrast, the reputation-only baseline with <em>&omega;</em> = 0 converges to full defection. The simplex visualisations below show this mechanism under the image-score norm.
+        We provide analytical support for consequence reasoning with three competing strategies, which are unconditional cooperation (ALLC), unconditional defection (ALLD) and reputation-based discrimination (DISC). With consequence reasoning, the payoff of each strategy combines its immediate interaction payoff with a future component that captures the reputational impact of present actions, weighted by the discount factor <em>&omega;</em>. Theorem 2 establishes that under a fixed social norm the reputation update converges to a unique limit from every initial aggregate reputation. Building on this convergence result, Corollary 3 shows that consequence reasoning for large enough <em>&omega;</em> enlarges the basin of attraction for the cooperative ALLC-DISC equilibrium. In contrast, the reputation-only baseline with <em>&omega;</em> = 0 converges to full defection.
       </p>
     </div>
     <div class="columns is-variable is-4 is-vcentered mt-3">
       <div class="column is-half has-text-centered">
-        <p class="is-size-5 has-text-weight-semibold mb-1">LERC with consequence reasoning</p>
-        <img class="zoomable" src="static/img/simplex_ode_lerc.webp" alt="Evolutionary dynamics simplex under LERC" style="max-width:100%;" loading="lazy"/>
+        <p class="is-size-5 has-text-weight-semibold mb-1">With consequence reasoning</p>
+        <img class="zoomable" src="static/img/simplex_ode_lerc.webp" alt="Evolutionary dynamics on the strategy simplex with consequence reasoning under the image scoring norm" style="max-width:100%;" loading="lazy"/>
       </div>
       <div class="column is-half has-text-centered">
-        <p class="is-size-5 has-text-weight-semibold mb-1">Reputation-only baseline under IS norm</p>
-        <img class="zoomable" src="static/img/simplex_ode_is_baseline.webp" alt="Evolutionary dynamics simplex under reputation-only baseline with the IS norm" style="max-width:100%;" loading="lazy"/>
+        <p class="is-size-5 has-text-weight-semibold mb-1">Reputation-only baseline</p>
+        <img class="zoomable" src="static/img/simplex_ode_is_baseline.webp" alt="Evolutionary dynamics on the strategy simplex for the reputation-only baseline under the image scoring norm" style="max-width:100%;" loading="lazy"/>
       </div>
     </div>
     <p class="is-size-6 has-text-grey mt-3" style="text-align:justify">
-      Evolutionary dynamics on the strategy simplex under the IS norm. Consequence-aware reasoning (left) shifts the equilibrium away from full defection towards cooperative strategies. The reputation-only baseline (right) converges to full defection. Arrows and colour represent the direction and magnitude of evolutionary dynamics. Each corner of the simplex corresponds to a monomorphic population. Solid circles indicate stable equilibria, while open circles represent unstable equilibria.
-    </p>
-    <p class="simplex-node-note">
-      <strong>Node labels:</strong> <strong>ALLC</strong> = always cooperate; <strong>ALLD</strong> = always defect; <strong>DISC</strong> = discriminate based on reputation.
+      Evolutionary dynamics on the strategy simplex under the image scoring norm. Arrows and colour represent the direction and magnitude of evolutionary dynamics. Each corner of the simplex corresponds to a monomorphic population. Solid circles indicate stable equilibria, while open circles represent unstable equilibria.
     </p>
   </div>
 </section>
@@ -336,18 +332,17 @@
     <!-- Matrix Game Results -->
     <h3 class="title is-4 mt-5">Matrix Game</h3>
     <p style="text-align:justify" class="mb-4">
-      LERC consistently outperforms IPPO across payoff combinations, revealing an emergent pattern of cooperation that covers broad regions of the payoff space with smooth behavioural transitions. Compared with fixed-norm baselines, LERC achieves competitive performance without access to predefined norms, and maintains effectiveness beyond pairwise settings in group interaction scenarios.
+      LERC consistently outperforms IPPO across payoff combinations, and its cooperation declines gradually as the temptation payoff <em>T</em> rises and the sucker payoff <em>S</em> falls. LERC learns its own rule, and among the fixed-norm baselines only the tolerant Simple Standing norm reaches higher cooperation in the two settings shown. LERC also remains effective beyond pairwise interaction when each agent faces two opponents at once.
     </p>
     <div class="columns is-variable is-4">
       <div class="column is-half">
         <img class="zoomable" src="static/img/matrix_overall_left.webp" alt="Cooperation heatmaps: LERC vs IPPO across payoff configurations" style="max-width:100%; border-radius:6px;" loading="lazy"/>
-        <p class="is-size-7 has-text-grey mt-2" style="text-align:justify">Cooperation level across payoff configurations. LERC (left) achieves higher cooperation with smooth transitions, while IPPO (right) converges to defection.</p>
       </div>
       <div class="column is-half">
         <img class="zoomable" src="static/img/matrix_overall_right.webp" alt="Learning curves and baseline comparison in matrix game" style="max-width:100%; border-radius:6px;" loading="lazy"/>
-        <p class="is-size-7 has-text-grey mt-2" style="text-align:justify">Learning curves for selected payoff settings showing stable cooperation growth, and performance comparison against fixed-norm variants (RL-IS, RL-SS, RL-SJ, RL-SH).</p>
       </div>
     </div>
+    <p class="is-size-7 has-text-grey figure-pair-caption" style="text-align:justify">Cooperation in the matrix Prisoner's Dilemma over the temptation <em>T</em> and sucker payoff <em>S</em>. (a) LERC with learned reputations and (b) IPPO conditioned on opponents' previous actions; blue is full cooperation, red full defection. (c) LERC learning curves for selected configurations with confidence intervals. (d) LERC against reputation-based learning under Image Scoring (RL-IS), Simple Standing (RL-SS), Stern Judging (RL-SJ) or Shunning (RL-SH).</p>
 
     <style>
       .academic-table { border-collapse:collapse; width:100%; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size:0.82rem; margin-bottom:0.3rem; line-height:1.3; color:#222; }
@@ -361,119 +356,61 @@
       .academic-table tbody td:first-child { white-space:nowrap; }
       .academic-table td.num, .academic-table th.num { text-align:center; font-variant-numeric: tabular-nums; }
       .academic-caption { font-family: Georgia, 'Times New Roman', serif; text-align:center; font-size:0.88rem; margin-bottom:0.35rem; color:#222; }
+      .figure-pair-caption { margin-top:-0.75rem; }
+      .table-details > summary { cursor:pointer; font-family: Georgia, 'Times New Roman', serif; text-align:center; font-size:0.88rem; color:#2563eb; }
+      .table-details[open] > summary { margin-bottom:0.35rem; color:#222; }
     </style>
     <div class="mt-4">
-      <p class="academic-caption">Comparison of pairwise and group interactions in the matrix game.</p>
+      <p class="academic-caption">Cooperation level under pairwise and group interactions in the matrix game.</p>
       <div class="table-container">
         <table class="academic-table">
           <thead>
             <tr>
-              <th rowspan="2" class="has-text-left" style="vertical-align:bottom;">Metric / Payoff Combination</th>
+              <th rowspan="2" class="has-text-left" style="vertical-align:bottom;">Payoff combination (<em>T</em>,&nbsp;<em>S</em>)</th>
               <th colspan="2" class="num group-head">Pairwise Interaction</th>
               <th colspan="2" class="num group-head">Group Interaction</th>
             </tr>
             <tr>
               <th class="num">LERC</th>
               <th class="num">CR-IM</th>
-              <th class="num">LERC(N2)</th>
-              <th class="num">CR-IM(N2)</th>
+              <th class="num">LERC</th>
+              <th class="num">CR-IM</th>
             </tr>
           </thead>
           <tbody>
-            <tr class="metric-row"><td colspan="5">Cooperation Level</td></tr>
-            <tr class="payoff-row">
+            <tr>
               <td>(1.0,&nbsp;0.0)</td>
               <td class="num"><strong>0.889</strong>&nbsp;&plusmn;&nbsp;0.087</td>
               <td class="num">0.887&nbsp;&plusmn;&nbsp;0.051</td>
               <td class="num"><strong>0.681</strong>&nbsp;&plusmn;&nbsp;0.059</td>
               <td class="num">0.652&nbsp;&plusmn;&nbsp;0.024</td>
             </tr>
-            <tr class="payoff-row">
+            <tr>
               <td>(1.1,&nbsp;-0.1)</td>
               <td class="num">0.758&nbsp;&plusmn;&nbsp;0.146</td>
               <td class="num"><strong>0.771</strong>&nbsp;&plusmn;&nbsp;0.174</td>
               <td class="num"><strong>0.355</strong>&nbsp;&plusmn;&nbsp;0.029</td>
               <td class="num">0.157&nbsp;&plusmn;&nbsp;0.160</td>
             </tr>
-            <tr class="metric-row"><td colspan="5">Cooperation Reputation</td></tr>
-            <tr class="payoff-row">
-              <td>(1.0,&nbsp;0.0)</td>
-              <td class="num"><strong>0.805</strong>&nbsp;&plusmn;&nbsp;0.056</td>
-              <td class="num">0.803&nbsp;&plusmn;&nbsp;0.124</td>
-              <td class="num"><strong>0.631</strong>&nbsp;&plusmn;&nbsp;0.075</td>
-              <td class="num">0.597&nbsp;&plusmn;&nbsp;0.041</td>
-            </tr>
-            <tr class="payoff-row">
-              <td>(1.1,&nbsp;-0.1)</td>
-              <td class="num"><strong>0.805</strong>&nbsp;&plusmn;&nbsp;0.102</td>
-              <td class="num">0.799&nbsp;&plusmn;&nbsp;0.090</td>
-              <td class="num"><strong>0.738</strong>&nbsp;&plusmn;&nbsp;0.027</td>
-              <td class="num">0.705&nbsp;&plusmn;&nbsp;0.155</td>
-            </tr>
-            <tr class="metric-row"><td colspan="5">Defection Reputation</td></tr>
-            <tr class="payoff-row">
-              <td>(1.0,&nbsp;0.0)</td>
-              <td class="num"><strong>0.504</strong>&nbsp;&plusmn;&nbsp;0.134</td>
-              <td class="num">0.428&nbsp;&plusmn;&nbsp;0.145</td>
-              <td class="num">0.296&nbsp;&plusmn;&nbsp;0.024</td>
-              <td class="num"><strong>0.307</strong>&nbsp;&plusmn;&nbsp;0.029</td>
-            </tr>
-            <tr class="payoff-row">
-              <td>(1.1,&nbsp;-0.1)</td>
-              <td class="num"><strong>0.478</strong>&nbsp;&plusmn;&nbsp;0.199</td>
-              <td class="num">0.443&nbsp;&plusmn;&nbsp;0.166</td>
-              <td class="num"><strong>0.418</strong>&nbsp;&plusmn;&nbsp;0.034</td>
-              <td class="num">0.316&nbsp;&plusmn;&nbsp;0.162</td>
-            </tr>
-            <tr class="metric-row"><td colspan="5">Cooperation-Based Reputation</td></tr>
-            <tr class="payoff-row">
-              <td>(1.0,&nbsp;0.0)</td>
-              <td class="num"><strong>0.822</strong>&nbsp;&plusmn;&nbsp;0.046</td>
-              <td class="num">0.800&nbsp;&plusmn;&nbsp;0.124</td>
-              <td class="num"><strong>0.646</strong>&nbsp;&plusmn;&nbsp;0.070</td>
-              <td class="num">0.597&nbsp;&plusmn;&nbsp;0.047</td>
-            </tr>
-            <tr class="payoff-row">
-              <td>(1.1,&nbsp;-0.1)</td>
-              <td class="num">0.797&nbsp;&plusmn;&nbsp;0.131</td>
-              <td class="num"><strong>0.830</strong>&nbsp;&plusmn;&nbsp;0.106</td>
-              <td class="num"><strong>0.718</strong>&nbsp;&plusmn;&nbsp;0.026</td>
-              <td class="num">0.460&nbsp;&plusmn;&nbsp;0.243</td>
-            </tr>
-            <tr class="metric-row"><td colspan="5">Defection-Based Reputation</td></tr>
-            <tr class="payoff-row">
-              <td>(1.0,&nbsp;0.0)</td>
-              <td class="num">0.186&nbsp;&plusmn;&nbsp;0.125</td>
-              <td class="num">0.240&nbsp;&plusmn;&nbsp;0.255</td>
-              <td class="num"><strong>0.398</strong>&nbsp;&plusmn;&nbsp;0.067</td>
-              <td class="num">0.397&nbsp;&plusmn;&nbsp;0.050</td>
-            </tr>
-            <tr class="payoff-row">
-              <td>(1.1,&nbsp;-0.1)</td>
-              <td class="num">0.422&nbsp;&plusmn;&nbsp;0.193</td>
-              <td class="num">0.233&nbsp;&plusmn;&nbsp;0.101</td>
-              <td class="num"><strong>0.501</strong>&nbsp;&plusmn;&nbsp;0.021</td>
-              <td class="num">0.341&nbsp;&plusmn;&nbsp;0.194</td>
-            </tr>
           </tbody>
         </table>
       </div>
       <p class="is-size-7 has-text-grey mt-2" style="text-align:justify;">
-        LERC generalises beyond pairwise play: in group interactions, LERC sustains cooperation at (1.1,&nbsp;-0.1) where CR-IM collapses (0.355 vs 0.157), and retains higher cooperation reputation across both payoff settings.
+        CR-IM is the ablation variant of LERC that replaces the attention head with standard pooling. In group interaction at (1.1,&nbsp;-0.1), LERC sustains a cooperation level of 0.355 where CR-IM falls to 0.157.
       </p>
     </div>
 
     <!-- Coin Game Results -->
     <h3 class="title is-4 mt-6">Coin Game</h3>
     <p style="text-align:justify" class="mb-4">
-      LERC outperforms all baselines in the coin game, achieving over 70% own-coin collection ratio, slightly higher than AdAlign. LOLA reaches around 60%, while other baselines, including the reputation-based method LR2, IPPO and COMA, fail to sustain cooperative behaviour. With more agents and larger arenas, episode reward alone cannot separate cooperative from exploitative play, since larger arenas supply more coins and reward indiscriminate collection.
+      LERC outperforms all baselines in the coin game with an own-coin collection ratio above 70%, slightly higher than AdAlign. LOLA reaches around 60%, while IPPO, COMA and the reputation-based method LR2 end at 55% or below. IPPO collects the largest number of coins but does so indiscriminately. With more agents and larger arenas, episode reward alone cannot separate cooperative from exploitative play, since larger arenas supply more coins and reward indiscriminate collection.
     </p>
     <div class="mb-4">
       <img class="zoomable" src="static/img/coin_overall_performance.webp" alt="Coin game learning curves: LERC vs LOLA, COMA, IPPO" style="max-width:100%; border-radius:6px;" loading="lazy"/>
-      <p class="is-size-7 has-text-grey mt-2 has-text-centered">Learning curves in the coin game. (a) Proportion of own coins collected, (b) Episode reward per agent and (c) Coins collected per episode by both agents. (d) Performance comparison in two extended coin game variants.</p>
+      <p class="is-size-7 has-text-grey mt-2 has-text-centered">Learning curves in the coin game. (a) Proportion of own coins collected, (b) Episode reward per agent and (c) Coins collected per episode by both agents. (d) Episode reward in two extended variants with three agents (N3G4) and four agents (N4G4) on a 4&times;4 grid.</p>
     </div>
-    <div class="mt-4 mb-5">
-      <p class="academic-caption">Comparison performance in coin game under various punishment level (<em>P<sub>pen</sub></em>).</p>
+    <details class="table-details mt-4 mb-5">
+      <summary>Performance in the coin game under two punishment levels (<em>P<sub>pen</sub></em>)</summary>
       <div class="table-container">
         <table class="academic-table">
           <thead>
@@ -601,10 +538,10 @@
         </table>
       </div>
       <p class="is-size-7 has-text-grey mt-2" style="text-align:justify;">
-        LERC leads on Own Coin ratio and episode Reward at the harsher punishment level (<em>P<sub>pen</sub></em>&nbsp;=&nbsp;-2), while IPPO accumulates the most coins by collecting indiscriminately. Dashes indicate baselines that do not expose a reputation signal.
+        <em>P<sub>pen</sub></em> is the penalty an agent receives when another agent collects its coin, set to -2 in the main experiments. Own Rep. and Other Rep. are the reputations assigned to collecting an own-colour coin and another agent's coin. LERC leads on Own Coin ratio and episode Reward at the harsher punishment level of -2, while IPPO accumulates the most coins by collecting indiscriminately. Dashes indicate baselines that do not expose a reputation signal.
       </p>
-    </div>
-    <p class="is-size-4 has-text-weight-semibold mb-2">Coin Game Scalability Demonstrations</p>
+    </details>
+    <p class="is-size-4 has-text-weight-semibold mb-2">Coin Game Demonstrations</p>
     <div style="max-width:600px; margin:0 auto;">
       <div class="columns is-variable is-4">
         <div class="column is-half has-text-centered">
@@ -625,7 +562,7 @@
         </div>
       </div>
     </div>
-    <p class="is-size-7 has-text-grey mt-2 has-text-centered">LERC maintains cooperative coin collection as the number of agents and grid size increase, demonstrating scalability beyond the standard two-agent setting.</p>
+    <p class="is-size-7 has-text-grey mt-2 has-text-centered">Evaluation episodes of trained LERC agents in the standard setting and in the larger N3G4 variant.</p>
 
     <!-- Coin Game League Results -->
     <h3 class="title is-4 mt-6">Coin Game League Evaluation</h3>
@@ -635,10 +572,10 @@
       <div class="column is-6" style="display:flex; flex-direction:column; justify-content:center;">
         <div class="content" style="font-size:0.95rem; line-height:1.7; color:#3a3a3a; text-align:justify;">
           <p>
-            To assess cross-strategy robustness, we conduct a full pairwise league evaluation in the coin game. Each policy is paired with every other policy across seeds and evaluation episodes. Each cell reports two episode rewards: the lower value for the row agent and the upper value for the column agent. Blue shading denotes positive reward and red shading denotes negative reward.
+            We conduct a full pairwise league evaluation in the coin game. Policies are frozen after self-play training and every pair is evaluated in the standard two-player game across seeds and episodes.
           </p>
           <p>
-            LERC shows the strongest league performance. In self-play, it attains the highest mutual reward, indicating stable cooperation between two LERC agents. Against heterogeneous partners, LERC keeps positive rewards in most pairings and is the only policy that achieves a clearly positive joint reward when paired with IPPO. It also remains clearly positive against LOLA and COMA. Every method obtains its highest joint reward when it is paired with LERC.
+            In self-play, LERC attains the highest mutual reward. Against heterogeneous partners, LERC keeps positive rewards with AdAlign, LOLA and COMA and is the only policy that achieves a clearly positive joint reward when paired with IPPO. Every method obtains its highest joint reward when it is paired with LERC.
           </p>
         </div>
       </div>
@@ -652,7 +589,7 @@
                loading="lazy">
         </figure>
         <p class="is-size-7 has-text-grey mt-2" style="text-align:justify; width:85%;">
-          Full pairwise league evaluation among LERC and baseline policies in the coin game. Each cell reports two episode rewards: the lower value for the row agent and the upper value for the column agent. Blue and red shading indicate positive and negative rewards. Values are averaged over 10 seeds with 10 evaluation episodes per pairing.
+          Full pairwise league evaluation among LERC and baseline policies in the coin game. Each cell reports two episode rewards, the lower value for the row agent and the upper value for the column agent. Blue and red shading indicate positive and negative rewards. Values are averaged over seeds with 10 evaluation episodes per pairing.
         </p>
       </div>
 
@@ -671,20 +608,20 @@
                loading="lazy">
         </figure>
         <p class="is-size-7 has-text-grey mt-2" style="text-align:justify; width:85%;">
-          Normalised reward and Gini coefficient evaluated in Commons Harvest Open under self-play.
+          Normalised reward and Gini coefficient of apple-collection payoffs in Commons Harvest Open under self-play evaluation, with reward 0 for Random and 1 for the best Exploiter episode.
         </p>
       </div>
       <!-- Right: description -->
       <div class="column is-7" style="display:flex; flex-direction:column; justify-content:center;">
         <div class="content" style="font-size:0.95rem; line-height:1.7; color:#3a3a3a; text-align:justify;">
           <p>
-            We validate LERC in Commons Harvest Open, reporting episode reward normalised via min-max scaling between random agent and highest exploiter performance, alongside the Gini coefficient to measure payoff distribution among agents in apple collection. LERC attains a reward level with AdAlign's and above the rest at a Gini between AdAlign and LR2.
+            In Commons Harvest Open, we report normalised episode reward and the Gini coefficient of apple-collection payoffs. Two non-learning references bound both scales, an Exploiter that ignores regrowth and a Random policy that acts uniformly. LERC attains a reward level with AdAlign's and above the rest at a Gini between AdAlign and LR2.
           </p>
         </div>
       </div>
     </div>
     <p style="text-align:justify; font-size:0.95rem; line-height:1.7; color:#3a3a3a;" class="mb-3">
-      We also render evaluation trajectories to inspect learned behaviour. In self-play with seven copies of each evaluated policy, LERC agents harvest sustainably and allow apple patches to regrow across the episode. In contrast, IPPO agents consume resources aggressively, leading to full patch depletion by the middle of the episode.
+      In evaluation trajectories from self-play with seven copies of each policy, LERC agents harvest sustainably and allow apple patches to regrow across the episode. In contrast, IPPO agents consume resources aggressively and deplete every patch by the middle of the episode.
     </p>
 
     <!-- Row styles -->
@@ -724,10 +661,6 @@
           <img class="zoomable" src="static/img/harvest_frames_ippo.webp" alt="IPPO evaluation trajectory frames in Commons Harvest Open" loading="lazy">
         </div>
       </div>
-
-      <p class="is-size-7 has-text-grey mt-2" style="text-align:justify;">
-        Evaluation trajectories in Commons Harvest Open. LERC agents (top row) maintain sustainable harvesting and preserve apple regrowth throughout the episode. IPPO agents (bottom row) rapidly exhaust the shared resource. The evaluated scenario includes a fixed population of 7 copies of the policy.
-      </p>
     </div>
     <!-- End Commons Harvest Open Results -->
 
@@ -742,7 +675,7 @@
     </style>
     <h3 class="title is-4 mt-6">Ablation Studies</h3>
     <p style="text-align:justify" class="mb-2">
-      We isolate the contribution of each LERC component by training four reduced variants. CR removes the interaction measure, IM removes consequence reasoning, CR-IM replaces the attention head with standard pooling, and Repu drops both consequence reasoning and structured evaluation. Across matrix games and the coin game, removing any component degrades performance, with the attention mechanism proving critical for context-sensitive evaluation.
+      We isolate LERC's components using four variants, each named after the module it retains. CR keeps consequence reasoning only and IM the interaction measure only, both with the attention head. CR-IM keeps both modules but replaces attention with standard pooling. Repu is a na&iuml;ve baseline in which agents learn reputation assignment through independent PPO with no other LERC component. In the matrix game at (<em>T</em>,&nbsp;<em>S</em>)&nbsp;=&nbsp;(1.4,&nbsp;-0.4), LERC cooperates at 0.39 against 0.29 for CR and at most 0.16 for the other variants. CR-IM degrades most sharply and falls below Repu, since without attention it cannot construct distinctive representations for different actions. In the coin game CR-IM ranks second, while LERC retains the highest own-coin ratio and episode reward. CR and IM underperform the full design in both cases despite retaining attention, so neither module alone accounts for the gain.
     </p>
     <div class="ablation-wide">
       <div class="columns is-variable is-5 is-vcentered">
@@ -753,7 +686,7 @@
                  loading="lazy"/>
           </div>
           <p class="is-size-7 has-text-grey ablation-caption" style="text-align:justify;">
-            Cooperation level across payoff combinations in matrix games. The full LERC agent consistently outperforms its ablation variants, and removing any single component degrades performance. The IPPO row at the bottom anchors the comparison.
+            Cooperation level in matrix games, with (<em>T</em>,&nbsp;<em>S</em>) pairs on the horizontal axis.
           </p>
         </div>
         <div class="column is-5">
@@ -814,7 +747,7 @@
             </table>
           </div>
           <p class="is-size-7 has-text-grey ablation-caption" style="text-align:justify;">
-            Coin game metrics under each ablation variant. LERC retains the highest own-coin ratio and episode reward, with attention-based evaluation contributing most to behavioural discrimination.
+            Coin game metrics under each ablation variant. Own Rep. and Other Rep. are the reputations assigned to collecting an own-colour coin and another agent's coin.
           </p>
         </div>
       </div>
