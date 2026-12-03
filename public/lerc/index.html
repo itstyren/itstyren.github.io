@@ -12,53 +12,30 @@
 
   
   <!-- Additional SEO -->
-  <meta name="theme-color" content="#2563eb">
+  <meta name="theme-color" content="#ffffff">
   <meta name="msapplication-TileColor" content="#2563eb">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   
-  <!-- Preconnect for performance -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://ajax.googleapis.com">
-  <link rel="preconnect" href="https://documentcloud.adobe.com">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net">
-
+  <link rel="canonical" href="https://tyren.page/lerc/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tyren.page/lerc/">
+  <meta property="og:title" content="Learning to Cooperate with Emergent Reputation and Consequence Reasoning">
+  <meta property="og:description" content="LERC lets reinforcement-learning agents jointly learn reputation norms and strategies through consequence-aware reasoning. AAAI 2027.">
+  <meta property="og:image" content="https://tyren.page/lerc/static/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
 
   <title>Learning to Cooperate with Emergent Reputation and Consequence Reasoning</title>
-  
-  <!-- Favicon and App Icons -->
-  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
-  <link rel="apple-touch-icon" href="static/images/favicon.ico">
-  
-  <!-- Critical CSS - Load synchronously -->
+
+  <link rel="icon" type="image/x-icon" href="static/img/favicon.ico">
+  <link rel="preload" href="static/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="static/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="static/css/bulma.min.css">
   <link rel="stylesheet" href="static/css/index.css">
-  
-  <!-- Non-critical CSS - Load asynchronously -->
-  <link rel="preload" href="static/css/bulma-carousel.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="static/css/bulma-slider.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="static/css/fontawesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  
-  <!-- Fallback for browsers that don't support preload -->
-  <noscript>
-    <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
-    <link rel="stylesheet" href="static/css/bulma-slider.min.css">
-    <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  </noscript>
-  
-  <!-- Fonts - Optimized loading -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
-  <!-- Defer non-critical JavaScript -->
-  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script defer src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
-  <script defer src="static/js/fontawesome.all.min.js"></script>
-  <script defer src="static/js/bulma-carousel.min.js"></script>
-  <script defer src="static/js/bulma-slider.min.js"></script>
-  <script defer src="static/js/index.js"></script>
+  <link rel="stylesheet" href="static/css/lerc.css">
+  <script defer src="static/js/main.js"></script>
   
   <!-- Structured Data for Academic Papers -->
   <script type="application/ld+json">
@@ -120,6 +97,7 @@
       "name": "AAAI Conference on Artificial Intelligence (AAAI-27)"
     },
     "url": "https://tyren.page/lerc/",
+    "codeRepository": "https://github.com/itstyren/LERC",
     "keywords": [
       "multi-agent reinforcement learning",
       "indirect reciprocity",
@@ -150,42 +128,52 @@
 
   <!-- Scroll to Top Button -->
   <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
-    <i class="fas fa-chevron-up"></i>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
   </button>
 
+  <header class="site-header">
+    <div class="page-wrap">
+      <a class="brand" href="#top">LERC</a>
+      <nav class="lerc-nav" aria-label="Sections">
+        <a href="#overview">Method</a>
+        <a href="#environments">Environments</a>
+        <a href="#theory">Theory</a>
+        <a href="#results">Results</a>
+        <a href="#citation">Citation</a>
+      </nav>
+      <a class="pill" href="https://github.com/itstyren/LERC" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Code</a>
+    </div>
+  </header>
+
   <main id="main-content">
-  <section class="hero">
-    <div class="hero-body">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered">
-          <div class="column has-text-centered">
-            <h1 class="title is-2 publication-title">Learning to Cooperate with Emergent Reputation and Consequence Reasoning</h1>
-            <div class="is-size-5 publication-authors">
-              <div class="author-names">
-                <span class="author-block">Tianyu Ren<sup>1,2</sup></span>
-                <span class="author-block">Xuan Yao<sup>3</sup></span>
-                <span class="author-block">Yujie He<sup>4</sup></span>
-                <span class="author-block">Xiao-Jun Zeng<sup>1</sup></span>
-                <span class="author-block">Fernando P. Santos<sup>5</sup></span>
-              </div>
-              <div class="is-size-6 publication-affiliations">
-                <span class="author-block"><sup>1</sup>The University of Manchester</span>
-                <span class="author-block"><sup>2</sup>University of Liverpool</span>
-                <span class="author-block"><sup>3</sup>Nanjing University of Information Science and Technology</span>
-                <span class="author-block"><sup>4</sup>Fudan University</span>
-                <span class="author-block"><sup>5</sup>University of Amsterdam</span>
-              </div>
-            </div>
-            <div class="publication-venue" style="margin-top:0;">AAAI 2027</div>
-          </div>
-        </div>
+  <section class="lerc-hero" id="top">
+    <div class="page-wrap">
+      <p class="venue">AAAI 2027</p>
+      <h1>Learning to Cooperate with Emergent Reputation and Consequence Reasoning</h1>
+      <p class="authors">
+        <span>Tianyu Ren<sup>1,2</sup></span>
+        <span>Xuan Yao<sup>3</sup></span>
+        <span>Yujie He<sup>4</sup></span>
+        <span>Xiao-Jun Zeng<sup>1</sup></span>
+        <span>Fernando P. Santos<sup>5</sup></span>
+      </p>
+      <p class="affils">
+        <span><sup>1</sup>The University of Manchester</span>
+        <span><sup>2</sup>University of Liverpool</span>
+        <span><sup>3</sup>Nanjing University of Information Science and Technology</span>
+        <span><sup>4</sup>Fudan University</span>
+        <span><sup>5</sup>University of Amsterdam</span>
+      </p>
+      <div class="actions">
+        <a class="pill pill-dark" href="https://github.com/itstyren/LERC" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Code</a>
+        <a class="pill" href="#citation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg>BibTeX</a>
       </div>
     </div>
-</section>
+  </section>
 
 
 <!-- Model Framework Teaser -->
-<section class="hero teaser" style="padding-top:0; margin-top:-3rem;">
+<section class="hero teaser" id="overview" style="padding-top:0;">
   <div style="max-width:1400px; margin:0 auto; padding:0 1.5rem;">
     <div style="padding:1rem 0 2rem;">
       <div class="columns is-vcentered is-variable is-6">
@@ -193,7 +181,7 @@
         <!-- Left: figure -->
         <div class="column is-7">
           <figure style="margin:0;">
-            <img src="static/images/model_framework.png"
+            <img class="zoomable" src="static/img/model_framework.webp"
                  alt="Overview of the LERC framework"
                  style="width:100%; height:auto; display:block;"
                  loading="eager">
@@ -238,14 +226,14 @@
 
 <!-- Image carousel -->
 <!-- Training Environments -->
-<section class="section">
+<section class="section" id="environments">
   <div class="container is-max-fullhd training-environments-container">
     <h2 class="title is-3 has-text-centered">Training Environments</h2>
     <p class="has-text-centered mb-5">LERC is evaluated on below social dilemma environments that capture different cooperation challenges.</p>
     <div class="columns is-variable is-5 training-environments-grid">
       <div class="column is-one-third-desktop has-text-centered">
         <div class="training-environment-card">
-          <img src="static/images/ipd_env.png" alt="Iterated Prisoner's Dilemma environment" style="max-width:100%; height:220px; object-fit:contain; border-radius:6px;" loading="lazy"/>
+          <img class="zoomable" src="static/img/ipd_env.webp" alt="Iterated Prisoner's Dilemma environment" style="max-width:100%; height:220px; object-fit:contain; border-radius:6px;" loading="lazy"/>
           <p class="mt-3 training-environment-description" style="text-align:justify"><strong>Iterated Matrix Game.</strong> Agents repeatedly choose to cooperate or defect. Mutual cooperation yields the highest collective payoff, but individual incentives favour defection. We evaluate beyond pairwise interactions, extending to N-agent group settings across multiple social dilemma structures to test generalisation of emergent cooperation.</p>
           <div class="training-environment-settings">
             <p class="is-size-7 has-text-grey mt-3 mb-1">Additional experimental settings:</p>
@@ -260,7 +248,7 @@
       </div>
       <div class="column is-one-third-desktop has-text-centered">
         <div class="training-environment-card">
-          <img src="static/images/coin_env.png" alt="Coin Game environment" style="max-width:100%; height:220px; object-fit:contain; border-radius:6px;" loading="lazy"/>
+          <img class="zoomable" src="static/img/coin_env.webp" alt="Coin Game environment" style="max-width:100%; height:220px; object-fit:contain; border-radius:6px;" loading="lazy"/>
           <p class="mt-3 training-environment-description" style="text-align:justify"><strong>Coin Game.</strong> Agents navigate a grid to collect coins of their own colour while avoiding collecting the opponent's coins. We also scale this testbed beyond the standard two-agent setting to larger grids and more agents, assessing the robustness of reputation-based coordination under increased spatial and social complexity.</p>
           <div class="training-environment-settings">
             <p class="is-size-7 has-text-grey mt-3 mb-1">Additional experimental settings:</p>
@@ -274,7 +262,7 @@
       </div>
       <div class="column is-one-third-desktop has-text-centered">
         <div class="training-environment-card">
-          <img src="static/images/harvest_env.png" alt="Harvest environment" style="max-width:100%; height:220px; object-fit:contain; border-radius:6px;" loading="lazy"/>
+          <img class="zoomable" src="static/img/harvest_env.webp" alt="Harvest environment" style="max-width:100%; height:220px; object-fit:contain; border-radius:6px;" loading="lazy"/>
           <p class="mt-3 training-environment-description" style="text-align:justify"><strong>Melting Pot Commons Harvest Open.</strong> Harvest is a higher-dimensional sequential social dilemma built around shared apple patches. Once a patch is exhausted, it stops regrowing, so short-term over-harvesting can reduce future return for everyone. We use this environment to test whether LERC can sustain cooperation under longer-horizon resource pressure.</p>
           <!-- <div class="training-environment-settings">
             <p class="is-size-7 has-text-grey mt-3 mb-1">Additional Evaluation with:</p>
@@ -292,7 +280,7 @@
 
 
 <!-- Analytical Support for Consequence Reasoning -->
-<section class="section is-light">
+<section class="section is-light" id="theory">
   <div class="container is-max-desktop">
     <h2 class="title is-3 has-text-centered">Analytical Support for Consequence Reasoning</h2>
     <div class="content">
@@ -303,11 +291,11 @@
     <div class="columns is-variable is-4 is-vcentered mt-3">
       <div class="column is-half has-text-centered">
         <p class="is-size-5 has-text-weight-semibold mb-1">LERC with consequence reasoning</p>
-        <img src="static/videos/simplex_ode_lerc.gif" alt="Evolutionary dynamics simplex under LERC" style="max-width:100%;" loading="lazy"/>
+        <img class="zoomable" src="static/img/simplex_ode_lerc.webp" alt="Evolutionary dynamics simplex under LERC" style="max-width:100%;" loading="lazy"/>
       </div>
       <div class="column is-half has-text-centered">
         <p class="is-size-5 has-text-weight-semibold mb-1">Reputation-only baseline under IS norm</p>
-        <img src="static/videos/simplex_ode_is_baseline.gif" alt="Evolutionary dynamics simplex under reputation-only baseline with the IS norm" style="max-width:100%;" loading="lazy"/>
+        <img class="zoomable" src="static/img/simplex_ode_is_baseline.webp" alt="Evolutionary dynamics simplex under reputation-only baseline with the IS norm" style="max-width:100%;" loading="lazy"/>
       </div>
     </div>
     <p class="is-size-6 has-text-grey mt-3" style="text-align:justify">
@@ -341,7 +329,7 @@
 
 
 <!-- Experimental Results -->
-<section class="section">
+<section class="section" id="results">
   <div class="container is-max-desktop">
     <h2 class="title is-3 has-text-centered">Experimental Results</h2>
 
@@ -352,11 +340,11 @@
     </p>
     <div class="columns is-variable is-4">
       <div class="column is-half">
-        <img src="static/images/matrix_overall_performance_left_two.png" alt="Cooperation heatmaps: LERC vs IPPO across payoff configurations" style="max-width:100%; border-radius:6px;" loading="lazy"/>
+        <img class="zoomable" src="static/img/matrix_overall_left.webp" alt="Cooperation heatmaps: LERC vs IPPO across payoff configurations" style="max-width:100%; border-radius:6px;" loading="lazy"/>
         <p class="is-size-7 has-text-grey mt-2" style="text-align:justify">Cooperation level across payoff configurations. LERC (left) achieves higher cooperation with smooth transitions, while IPPO (right) converges to defection.</p>
       </div>
       <div class="column is-half">
-        <img src="static/images/matrix_overall_performance_right_two.png" alt="Learning curves and baseline comparison in matrix game" style="max-width:100%; border-radius:6px;" loading="lazy"/>
+        <img class="zoomable" src="static/img/matrix_overall_right.webp" alt="Learning curves and baseline comparison in matrix game" style="max-width:100%; border-radius:6px;" loading="lazy"/>
         <p class="is-size-7 has-text-grey mt-2" style="text-align:justify">Learning curves for selected payoff settings showing stable cooperation growth, and performance comparison against fixed-norm variants (RL-SS, RL-IS, RL-SH).</p>
       </div>
     </div>
@@ -481,7 +469,7 @@
       LERC outperforms all baselines in the coin game, achieving over 70% own-coin collection ratio, slightly higher than Adalign. LOLA reaches around 60%, while other baselines, including the reputation-based method LR2, IPPO and COMA, fail to sustain cooperative behaviour. LERC maintains its advantage when scaled to larger grids and more agents, validating the robustness of reputation-based coordination under increased complexity.
     </p>
     <div class="mb-4">
-      <img src="static/images/coin_overall_performance.png" alt="Coin game learning curves: LERC vs LOLA, COMA, IPPO" style="max-width:100%; border-radius:6px;" loading="lazy"/>
+      <img class="zoomable" src="static/img/coin_overall_performance.webp" alt="Coin game learning curves: LERC vs LOLA, COMA, IPPO" style="max-width:100%; border-radius:6px;" loading="lazy"/>
       <p class="is-size-7 has-text-grey mt-2 has-text-centered">Own-coin ratio, episode reward, and total coins collected over training. LERC consistently leads across all metrics.</p>
     </div>
     <div class="mt-4 mb-5">
@@ -658,7 +646,7 @@
       <!-- Right: figure -->
       <div class="column is-6" style="display:flex; flex-direction:column; justify-content:center; align-items:center;">
         <figure style="margin:0; width:75%;">
-          <img src="static/images/coingame_full_league_results.png"
+          <img class="zoomable" src="static/img/coingame_league.webp"
                alt="Full pairwise league evaluation matrix for the coin game"
                style="width:100%; height:auto; display:block; border-radius:6px;"
                loading="lazy">
@@ -677,7 +665,7 @@
       <!-- Left: heatmap figure -->
       <div class="column is-5" style="display:flex; flex-direction:column; justify-content:center; align-items:center;">
         <figure style="margin:0; width:85%;">
-          <img src="static/images/harvest_eval_heatmap.png"
+          <img class="zoomable" src="static/img/harvest_eval_heatmap.webp"
                alt="Normalised reward and Gini coefficient in Commons Harvest Open"
                style="width:100%; height:auto; display:block; border-radius:6px;"
                loading="lazy">
@@ -720,7 +708,7 @@
           </video>
         </div>
         <div class="harvest-img-wrap">
-          <img src="static/images/harvest_LERC.png" alt="LERC evaluation trajectory frames in Commons Harvest Open" loading="lazy">
+          <img class="zoomable" src="static/img/harvest_frames_lerc.webp" alt="LERC evaluation trajectory frames in Commons Harvest Open" loading="lazy">
         </div>
       </div>
 
@@ -733,7 +721,7 @@
           </video>
         </div>
         <div class="harvest-img-wrap">
-          <img src="static/images/harvest_IPPO.png" alt="IPPO evaluation trajectory frames in Commons Harvest Open" loading="lazy">
+          <img class="zoomable" src="static/img/harvest_frames_ippo.webp" alt="IPPO evaluation trajectory frames in Commons Harvest Open" loading="lazy">
         </div>
       </div>
 
@@ -760,7 +748,7 @@
       <div class="columns is-variable is-5 is-vcentered">
         <div class="column is-7">
           <div class="ablation-img-frame">
-            <img src="static/images/ablation_matrix_heatmap.png"
+            <img class="zoomable" src="static/img/ablation_matrix_heatmap.webp"
                  alt="Ablation heatmap across payoff combinations in matrix games"
                  loading="lazy"/>
           </div>
@@ -837,25 +825,32 @@
 </section>
 <!-- End Experimental Results -->
 
+<!-- BibTeX -->
+<section class="section" id="citation">
+  <div class="container is-max-desktop content">
+    <div class="bibtex-header">
+      <h2 class="title">BibTeX</h2>
+      <button class="copy-bibtex-btn" type="button" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+        <span class="copy-text">Copy</span>
+      </button>
+    </div>
+<pre id="bibtex-code"><code>@inproceedings{ren2027learning,
+  title     = {Learning to Cooperate with Emergent Reputation and Consequence Reasoning},
+  author    = {Ren, Tianyu and Yao, Xuan and He, Yujie and Zeng, Xiao-Jun and Santos, Fernando P.},
+  booktitle = {Proceedings of the 41st AAAI Conference on Artificial Intelligence},
+  year      = {2027}
+}</code></pre>
+  </div>
+</section>
+
 </main>
 
-  <footer class="footer">
-  <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-8">
-        <div class="content">
-
-          <p>
-            This page was built using the Academic Project Page Template, which was adapted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
-            You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license"  href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
-            Commons Attribution-ShareAlike 4.0 International License</a>.
-          </p>
-
-        </div>
-      </div>
+  <footer class="footer lerc-footer">
+    <div class="container has-text-centered">
+      <p>Page adapted from the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener">Academic Project Page Template</a> and <a href="https://nerfies.github.io" target="_blank" rel="noopener">Nerfies</a>, licensed under <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank">CC BY-SA 4.0</a>.</p>
     </div>
-  </div>
-</footer>
+  </footer>
 
 <!-- Statcounter tracking code -->
   
@@ -863,5 +858,6 @@
 
     <!-- End of Statcounter Code -->
 
+  <dialog class="lightbox" aria-label="Figure"><img alt=""></dialog>
   </body>
   </html>

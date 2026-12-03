@@ -1,0 +1,119 @@
+/* LERC page additions on top of the template styles (index.css):
+   sticky section header, title block, figure lightbox, inline icons. */
+
+@font-face {
+  font-family: 'Inter';
+  src: url('../fonts/inter-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Source Serif 4 Variable';
+  src: url('../fonts/source-serif-4-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+html { scroll-padding-top: 4.5rem; }
+
+.page-wrap { width: min(100% - 2 * clamp(1rem, 4vw, 1.75rem), 70rem); margin-inline: auto; }
+
+/* ---------- sticky header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 900;
+  background: rgb(255 255 255 / 0.86);
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
+  backdrop-filter: saturate(160%) blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.site-header.is-scrolled { border-bottom-color: var(--border-color); box-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 4px 16px rgb(15 23 42 / 0.05); }
+.site-header .page-wrap { display: flex; align-items: center; gap: 1.5rem; height: 3.75rem; }
+.brand {
+  font-family: 'Source Serif 4 Variable', Georgia, serif;
+  font-weight: 700; font-size: 1.2rem; letter-spacing: 0.02em;
+  color: var(--text-primary); text-decoration: none;
+}
+.brand:hover { color: var(--primary-color); }
+.lerc-nav { display: flex; gap: 0.25rem; margin-left: auto; }
+.lerc-nav a {
+  color: var(--text-secondary); text-decoration: none;
+  font-size: 0.9rem; font-weight: 500;
+  padding: 0.35rem 0.75rem; border-radius: 999px;
+  transition: color 0.15s, background 0.15s;
+}
+.lerc-nav a:hover { color: var(--text-primary); background: rgb(37 99 235 / 0.08); }
+.lerc-nav a.is-active { color: var(--primary-color); background: rgb(37 99 235 / 0.1); }
+.site-header .pill { padding: 0.4rem 0.85rem; font-size: 0.875rem; }
+@media (max-width: 820px) {
+  .lerc-nav { display: none; }
+  .site-header .pill { margin-left: auto; }
+}
+
+/* ---------- pill buttons ---------- */
+.pill {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: var(--text-primary);
+  font: 500 0.95rem/1 'Inter', system-ui, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.15s;
+}
+.pill:hover { border-color: var(--text-primary); color: var(--text-primary); transform: translateY(-1px); }
+.pill svg { width: 1.1em; height: 1.1em; flex: none; }
+.pill-dark { background: var(--text-primary); border-color: var(--text-primary); color: #fff; }
+.pill-dark:hover { background: var(--primary-color); border-color: var(--primary-color); color: #fff; }
+
+/* ---------- title block ---------- */
+.lerc-hero { padding: clamp(3rem, 8vw, 5rem) 0 clamp(2.5rem, 5vw, 3.5rem); text-align: center; }
+.venue {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  margin: 0 0 1.4rem;
+  font-size: 0.8rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--primary-color);
+}
+.venue::before, .venue::after { content: ''; width: 1.75rem; height: 1px; background: currentColor; opacity: 0.45; }
+.lerc-hero h1 {
+  font-family: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
+  font-weight: 600;
+  font-size: clamp(2.1rem, 5vw, 3.4rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  max-width: 36ch;
+  margin: 0 auto 1.75rem;
+  text-wrap: balance;
+}
+.lerc-hero .authors { margin: 0 auto 0.6rem; font-size: 1.1rem; font-weight: 500; color: var(--text-primary); max-width: 46rem; }
+.lerc-hero .authors span { display: inline-block; margin: 0 0.55rem; white-space: nowrap; }
+.lerc-hero sup { font-size: 0.68em; color: var(--primary-color); margin-left: 0.1em; font-weight: 600; }
+.lerc-hero .affils { margin: 0 auto 2rem; font-size: 0.92rem; color: var(--text-secondary); max-width: 52rem; line-height: 1.6; }
+.lerc-hero .affils span { display: inline-block; margin: 0 0.6rem; }
+.lerc-hero .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
+
+/* ---------- inline icons in template buttons ---------- */
+.scroll-to-top svg { width: 18px; height: 18px; }
+.copy-bibtex-btn svg { width: 1em; height: 1em; }
+
+/* ---------- figure lightbox ---------- */
+.zoomable { cursor: zoom-in; }
+dialog.lightbox {
+  width: min(96vw, 1600px); max-width: none; max-height: 94vh;
+  padding: 0; border: 0; border-radius: 16px;
+  background: #fff; box-shadow: 0 20px 60px rgb(0 0 0 / 0.35);
+  cursor: zoom-out;
+}
+dialog.lightbox::backdrop { background: rgb(15 23 42 / 0.72); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+dialog.lightbox img { display: block; width: 100%; height: auto; max-height: 94vh; object-fit: contain; padding: clamp(0.5rem, 2vw, 1.5rem); }
+
+/* ---------- footer: one-line template credit ---------- */
+.footer.lerc-footer { padding: 1.75rem 1.5rem 2rem; }
+.footer.lerc-footer p { margin: 0; font-size: 0.82rem; color: var(--text-light); }
+.footer.lerc-footer a { color: var(--text-secondary); }
+.footer.lerc-footer a:hover { color: var(--primary-color); }
