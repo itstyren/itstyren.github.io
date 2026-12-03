@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <!-- Primary Meta Tags -->
+  <meta name="description" content="Project page for Learning to Cooperate with Emergent Reputation and Consequence Reasoning">
+  <meta name="author" content="Tianyu Ren, Xuan Yao, Yujie He, Xiao-Jun Zeng, Fernando P. Santos">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="English">
+
+  
+  <!-- Additional SEO -->
+  <meta name="theme-color" content="#2563eb">
+  <meta name="msapplication-TileColor" content="#2563eb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://ajax.googleapis.com">
+  <link rel="preconnect" href="https://documentcloud.adobe.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+
+  <title>Learning to Cooperate with Emergent Reputation and Consequence Reasoning</title>
+  
+  <!-- Favicon and App Icons -->
+  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+  <link rel="apple-touch-icon" href="static/images/favicon.ico">
+  
+  <!-- Critical CSS - Load synchronously -->
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  
+  <!-- Non-critical CSS - Load asynchronously -->
+  <link rel="preload" href="static/css/bulma-carousel.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="static/css/bulma-slider.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="static/css/fontawesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  
+  <!-- Fallback for browsers that don't support preload -->
+  <noscript>
+    <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+    <link rel="stylesheet" href="static/css/bulma-slider.min.css">
+    <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  </noscript>
+  
+  <!-- Fonts - Optimized loading -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Defer non-critical JavaScript -->
+  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script defer src="static/js/bulma-carousel.min.js"></script>
+  <script defer src="static/js/bulma-slider.min.js"></script>
+  <script defer src="static/js/index.js"></script>
+  
+  <!-- Structured Data for Academic Papers -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Learning to Cooperate with Emergent Reputation and Consequence Reasoning",
+    "description": "LERC lets reinforcement-learning agents jointly learn reputation norms and strategies through consequence-aware reasoning, sustaining cooperation without predefined norms.",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Tianyu Ren",
+        "affiliation": [
+          {
+            "@type": "Organization",
+            "name": "The University of Manchester"
+          },
+          {
+            "@type": "Organization",
+            "name": "University of Liverpool"
+          }
+        ]
+      },
+      {
+        "@type": "Person",
+        "name": "Xuan Yao",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Nanjing University of Information Science and Technology"
+        }
+      },
+      {
+        "@type": "Person",
+        "name": "Yujie He",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Fudan University"
+        }
+      },
+      {
+        "@type": "Person",
+        "name": "Xiao-Jun Zeng",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "The University of Manchester"
+        }
+      },
+      {
+        "@type": "Person",
+        "name": "Fernando P. Santos",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "University of Amsterdam"
+        }
+      }
+    ],
+    "publisher": {
+      "@type": "Organization",
+      "name": "AAAI Conference on Artificial Intelligence (AAAI-27)"
+    },
+    "url": "https://tyren.page/lerc/",
+    "keywords": [
+      "multi-agent reinforcement learning",
+      "indirect reciprocity",
+      "reputation",
+      "social norms",
+      "cooperation"
+    ],
+    "abstract": "Indirect reciprocity provides a theoretical foundation for understanding the emergence of cooperation, wherein individuals build reputations to facilitate future interactions. Recent work has applied reinforcement learning with reputations to study norm-compliance dynamics, but existing approaches remain limited by their dependence on predetermined norms. This restricts their applicability in realistic settings with private assessments, underspecified norms, and heterogeneous environments. We present Learning with Emergent Reputation and Consequence Reasoning (LERC), a framework that enables agents to jointly learn norms and behavioural strategies from interaction experience. In LERC, agents anticipate how their actions influence future reputational responses and downstream interactions, capturing the feedback between behaviour and social evaluation through consequence-aware reasoning. An attention-based representation further supports context-sensitive reputation assignment. Analytically, we prove that consequence-aware reasoning enlarges the basin of attraction for cooperative equilibria once reputations stabilise. Empirically, LERC outperforms norm-based methods and recent baselines, achieving context-sensitive evaluation and sustained cooperation. These findings show that reputation-based cooperation can emerge in learning agents without centralised coordination or predefined norms.",
+    "mainEntity": {
+      "@type": "WebPage",
+      "@id": "https://tyren.page/lerc/"
+    }
+  }
+  </script>
+  
+  <!-- Website Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Learning to Cooperate with Emergent Reputation and Consequence Reasoning",
+    "description": "Project page for Learning to Cooperate with Emergent Reputation and Consequence Reasoning"
+  }
+  </script>
+</head>
+<body>
+
+
+  <!-- Scroll to Top Button -->
+  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <main id="main-content">
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-2 publication-title">Learning to Cooperate with Emergent Reputation and Consequence Reasoning</h1>
+            <div class="is-size-5 publication-authors">
+              <div class="author-names">
+                <span class="author-block">Tianyu Ren<sup>1,2</sup></span>
+                <span class="author-block">Xuan Yao<sup>3</sup></span>
+                <span class="author-block">Yujie He<sup>4</sup></span>
+                <span class="author-block">Xiao-Jun Zeng<sup>1</sup></span>
+                <span class="author-block">Fernando P. Santos<sup>5</sup></span>
+              </div>
+              <div class="is-size-6 publication-affiliations">
+                <span class="author-block"><sup>1</sup>The University of Manchester</span>
+                <span class="author-block"><sup>2</sup>University of Liverpool</span>
+                <span class="author-block"><sup>3</sup>Nanjing University of Information Science and Technology</span>
+                <span class="author-block"><sup>4</sup>Fudan University</span>
+                <span class="author-block"><sup>5</sup>University of Amsterdam</span>
+              </div>
+            </div>
+            <div class="publication-venue" style="margin-top:0;">AAAI 2027</div>
+          </div>
+        </div>
+      </div>
+    </div>
+</section>
+
+
+<!-- Model Framework Teaser -->
+<section class="hero teaser" style="padding-top:0; margin-top:-3rem;">
+  <div style="max-width:1400px; margin:0 auto; padding:0 1.5rem;">
+    <div style="padding:1rem 0 2rem;">
+      <div class="columns is-vcentered is-variable is-6">
+
+        <!-- Left: figure -->
+        <div class="column is-7">
+          <figure style="margin:0;">
+            <img src="static/images/model_framework.png"
+                 alt="Overview of the LERC framework"
+                 style="width:100%; height:auto; display:block;"
+                 loading="eager">
+          </figure>
+        </div>
+
+        <!-- Right: description -->
+        <div class="column is-4">
+          <h2 class="title is-4" style="margin-bottom:0.75rem;">Framework Overview</h2>
+          <div class="content" style="font-size:1rem; line-height:1.65; color:#3a3a3a; text-align:justify;">
+            <p><strong>Behaviour Policy.</strong> Each agent anticipates how locally observable agents may respond to its actions and folds the resulting return into a consequence-aware value estimate, so choices account for future social responses as well as immediate reward.</p>
+
+            <p><strong>Evaluation Policy.</strong> A self-attention module over interaction histories assigns private reputations to observed agents. A counterfactual social-relationship (SR) measure then decomposes each agent's interaction-specific value contribution and grounds reputation assignment in interaction outcomes.</p>
+
+            <p><strong>Joint Optimisation.</strong> The two policies are trained in a coupled loop with online cross-validation, keeping reputation estimates aligned with evolving strategies and supporting cooperative emergence without predefined social norms.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End model framework teaser -->
+
+<!-- Paper abstract -->
+<section class="section hero is-light">
+  <div class="container" style="max-width:1300px;">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p style="text-wrap: pretty;">
+            Indirect reciprocity provides a theoretical foundation for understanding the emergence of cooperation, wherein individuals build reputations to facilitate future interactions. Recent work has applied reinforcement learning with reputations to study norm-compliance dynamics, but existing approaches remain limited by their dependence on predetermined norms. This restricts their applicability in realistic settings with private assessments, underspecified norms, and heterogeneous environments. We present <strong>L</strong>earning with <strong>E</strong>mergent <strong>R</strong>eputation and <strong>C</strong>onsequence Reasoning (<strong>LERC</strong>), a framework that enables agents to jointly learn norms and behavioural strategies from interaction experience. In LERC, agents anticipate how their actions influence future reputational responses and downstream interactions, capturing the feedback between behaviour and social evaluation through consequence-aware reasoning. An attention-based representation further supports context-sensitive reputation assignment. Analytically, we prove that consequence-aware reasoning enlarges the basin of attraction for cooperative equilibria once reputations stabilise. Empirically, LERC outperforms norm-based methods and recent baselines, achieving context-sensitive evaluation and sustained cooperation. These findings show that reputation-based cooperation can emerge in learning agents without centralised coordination or predefined norms.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End paper abstract -->
+
+
+<!-- Image carousel -->
+<!-- Training Environments -->
+<section class="section">
+  <div class="container is-max-fullhd training-environments-container">
+    <h2 class="title is-3 has-text-centered">Training Environments</h2>
+    <p class="has-text-centered mb-5">LERC is evaluated on below social dilemma environments that capture different cooperation challenges.</p>
+    <div class="columns is-variable is-5 training-environments-grid">
+      <div class="column is-one-third-desktop has-text-centered">
+        <div class="training-environment-card">
+          <img src="static/images/ipd_env.png" alt="Iterated Prisoner's Dilemma environment" style="max-width:100%; height:220px; object-fit:contain; border-radius:6px;" loading="lazy"/>
+          <p class="mt-3 training-environment-description" style="text-align:justify"><strong>Iterated Matrix Game.</strong> Agents repeatedly choose to cooperate or defect. Mutual cooperation yields the highest collective payoff, but individual incentives favour defection. We evaluate beyond pairwise interactions, extending to N-agent group settings across multiple social dilemma structures to test generalisation of emergent cooperation.</p>
+          <div class="training-environment-settings">
+            <p class="is-size-7 has-text-grey mt-3 mb-1">Additional experimental settings:</p>
+            <div class="tags is-centered">
+              <span class="tag is-info is-light is-rounded">Prisoner's Dilemma</span>
+              <span class="tag is-info is-light is-rounded">Stag Hunt</span>
+              <span class="tag is-info is-light is-rounded">Chicken Game</span>
+              <span class="tag is-info is-light is-rounded">Group Interaction</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="column is-one-third-desktop has-text-centered">
+        <div class="training-environment-card">
+          <img src="static/images/coin_env.png" alt="Coin Game environment" style="max-width:100%; height:220px; object-fit:contain; border-radius:6px;" loading="lazy"/>
+          <p class="mt-3 training-environment-description" style="text-align:justify"><strong>Coin Game.</strong> Agents navigate a grid to collect coins of their own colour while avoiding collecting the opponent's coins. We also scale this testbed beyond the standard two-agent setting to larger grids and more agents, assessing the robustness of reputation-based coordination under increased spatial and social complexity.</p>
+          <div class="training-environment-settings">
+            <p class="is-size-7 has-text-grey mt-3 mb-1">Additional experimental settings:</p>
+            <div class="tags is-centered">
+              <span class="tag is-info is-light is-rounded">Multi-agent (N&gt;2)</span>
+              <span class="tag is-info is-light is-rounded">Larger grids</span>
+              <span class="tag is-info is-light is-rounded">Payoff variants</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="column is-one-third-desktop has-text-centered">
+        <div class="training-environment-card">
+          <img src="static/images/harvest_env.png" alt="Harvest environment" style="max-width:100%; height:220px; object-fit:contain; border-radius:6px;" loading="lazy"/>
+          <p class="mt-3 training-environment-description" style="text-align:justify"><strong>Melting Pot Commons Harvest Open.</strong> Harvest is a higher-dimensional sequential social dilemma built around shared apple patches. Once a patch is exhausted, it stops regrowing, so short-term over-harvesting can reduce future return for everyone. We use this environment to test whether LERC can sustain cooperation under longer-horizon resource pressure.</p>
+          <!-- <div class="training-environment-settings">
+            <p class="is-size-7 has-text-grey mt-3 mb-1">Additional Evaluation with:</p>
+            <div class="tags is-centered">
+              <span class="tag is-info is-light is-rounded">Aggressive Bots</span>
+              <span class="tag is-info is-light is-rounded">Pacifists Bots</span>
+            </div>
+          </div> -->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End Training Environments -->
+
+
+<!-- Analytical Support for Consequence Reasoning -->
+<section class="section is-light">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Analytical Support for Consequence Reasoning</h2>
+    <div class="content">
+      <p style="text-align:justify">
+        We provide analytical support for consequence reasoning with three competing strategies: unconditional cooperation, unconditional defection and reputation-based discrimination. At the reputation fixed point, the reputation update admits a unique limit under any initial aggregate reputation (Theorem 4.2). Building on this convergence result, consequence-aware reasoning with <em>&omega;</em> &gt; 0 enlarges the basin of attraction for the cooperative equilibrium (Corollary 4.3). In contrast, the reputation-only baseline with <em>&omega;</em> = 0 converges to full defection. The simplex visualisations below show this mechanism under the image-score norm.
+      </p>
+    </div>
+    <div class="columns is-variable is-4 is-vcentered mt-3">
+      <div class="column is-half has-text-centered">
+        <p class="is-size-5 has-text-weight-semibold mb-1">LERC with consequence reasoning</p>
+        <img src="static/videos/simplex_ode_lerc.gif" alt="Evolutionary dynamics simplex under LERC" style="max-width:100%;" loading="lazy"/>
+      </div>
+      <div class="column is-half has-text-centered">
+        <p class="is-size-5 has-text-weight-semibold mb-1">Reputation-only baseline under IS norm</p>
+        <img src="static/videos/simplex_ode_is_baseline.gif" alt="Evolutionary dynamics simplex under reputation-only baseline with the IS norm" style="max-width:100%;" loading="lazy"/>
+      </div>
+    </div>
+    <p class="is-size-6 has-text-grey mt-3" style="text-align:justify">
+      Evolutionary dynamics on the strategy simplex under the IS norm. Consequence-aware reasoning (left) shifts the equilibrium away from full defection towards cooperative strategies. The reputation-only baseline (right) converges to full defection. Arrows and colour represent the direction and magnitude of evolutionary dynamics. Each corner of the simplex corresponds to a monomorphic population. Solid circles indicate stable equilibria, while open circles represent unstable equilibria.
+    </p>
+    <p class="simplex-node-note">
+      <strong>Node labels:</strong> <strong>ALLC</strong> = always cooperate; <strong>ALLD</strong> = always defect; <strong>DISC</strong> = discriminate based on reputation.
+    </p>
+  </div>
+</section>
+<!-- End Analytical Support for Consequence Reasoning -->
+
+
+<!-- Youtube video — commented out, no video yet -->
+<!--
+<section class="hero is-small is-light">
+  <div class="hero-body">
+    <div class="container">
+      <h2 class="title is-3">Video Presentation</h2>
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <div class="publication-video">
+            <iframe src="https://www.youtube.com/embed/JkaxUblCGz0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+-->
+
+
+<!-- Experimental Results -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Experimental Results</h2>
+
+    <!-- Matrix Game Results -->
+    <h3 class="title is-4 mt-5">Matrix Game</h3>
+    <p style="text-align:justify" class="mb-4">
+      LERC consistently outperforms IPPO across payoff combinations, revealing an emergent pattern of cooperation that covers broad regions of the payoff space with smooth behavioural transitions. Compared with fixed-norm baselines, LERC achieves competitive performance without access to predefined norms, and maintains effectiveness beyond pairwise settings in group interaction scenarios.
+    </p>
+    <div class="columns is-variable is-4">
+      <div class="column is-half">
+        <img src="static/images/matrix_overall_performance_left_two.png" alt="Cooperation heatmaps: LERC vs IPPO across payoff configurations" style="max-width:100%; border-radius:6px;" loading="lazy"/>
+        <p class="is-size-7 has-text-grey mt-2" style="text-align:justify">Cooperation level across payoff configurations. LERC (left) achieves higher cooperation with smooth transitions, while IPPO (right) converges to defection.</p>
+      </div>
+      <div class="column is-half">
+        <img src="static/images/matrix_overall_performance_right_two.png" alt="Learning curves and baseline comparison in matrix game" style="max-width:100%; border-radius:6px;" loading="lazy"/>
+        <p class="is-size-7 has-text-grey mt-2" style="text-align:justify">Learning curves for selected payoff settings showing stable cooperation growth, and performance comparison against fixed-norm variants (RL-SS, RL-IS, RL-SH).</p>
+      </div>
+    </div>
+
+    <style>
+      .academic-table { border-collapse:collapse; width:100%; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size:0.82rem; margin-bottom:0.3rem; line-height:1.3; color:#222; }
+      .academic-table th, .academic-table td { border:none; padding:0.15em 0.7em; font-weight:normal; }
+      .academic-table thead tr:first-child th { border-top:1.5px solid #222; padding-top:0.35em; }
+      .academic-table thead tr:first-child th.group-head { border-bottom:0.6px solid #555; padding-bottom:0.15em; }
+      .academic-table thead tr:last-child th { border-bottom:0.8px solid #222; font-weight:bold; padding-bottom:0.2em; }
+      .academic-table tbody tr:last-child td { border-bottom:1.5px solid #222; padding-bottom:0.35em; }
+      .academic-table .metric-row td { font-weight:bold; padding-top:0.3em; padding-bottom:0.05em; }
+      .academic-table .payoff-row td:first-child { padding-left:1.5em; }
+      .academic-table tbody td:first-child { white-space:nowrap; }
+      .academic-table td.num, .academic-table th.num { text-align:center; font-variant-numeric: tabular-nums; }
+      .academic-caption { font-family: Georgia, 'Times New Roman', serif; text-align:center; font-size:0.88rem; margin-bottom:0.35rem; color:#222; }
+    </style>
+    <div class="mt-4">
+      <p class="academic-caption">Comparison of pairwise and group interactions in the matrix game.</p>
+      <div class="table-container">
+        <table class="academic-table">
+          <thead>
+            <tr>
+              <th rowspan="2" class="has-text-left" style="vertical-align:bottom;">Metric / Payoff Combination</th>
+              <th colspan="2" class="num group-head">Pairwise Interaction</th>
+              <th colspan="2" class="num group-head">Group Interaction</th>
+            </tr>
+            <tr>
+              <th class="num">LERC</th>
+              <th class="num">CR-IM</th>
+              <th class="num">LERC(N2)</th>
+              <th class="num">CR-IM(N2)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="metric-row"><td colspan="5">Cooperation Level</td></tr>
+            <tr class="payoff-row">
+              <td>(1.0,&nbsp;0.0)</td>
+              <td class="num"><strong>0.889</strong>&nbsp;&plusmn;&nbsp;0.087</td>
+              <td class="num">0.887&nbsp;&plusmn;&nbsp;0.051</td>
+              <td class="num"><strong>0.681</strong>&nbsp;&plusmn;&nbsp;0.059</td>
+              <td class="num">0.652&nbsp;&plusmn;&nbsp;0.024</td>
+            </tr>
+            <tr class="payoff-row">
+              <td>(1.1,&nbsp;-0.1)</td>
+              <td class="num">0.758&nbsp;&plusmn;&nbsp;0.146</td>
+              <td class="num"><strong>0.771</strong>&nbsp;&plusmn;&nbsp;0.174</td>
+              <td class="num"><strong>0.355</strong>&nbsp;&plusmn;&nbsp;0.029</td>
+              <td class="num">0.157&nbsp;&plusmn;&nbsp;0.160</td>
+            </tr>
+            <tr class="metric-row"><td colspan="5">Cooperation Reputation</td></tr>
+            <tr class="payoff-row">
+              <td>(1.0,&nbsp;0.0)</td>
+              <td class="num"><strong>0.805</strong>&nbsp;&plusmn;&nbsp;0.056</td>
+              <td class="num">0.803&nbsp;&plusmn;&nbsp;0.124</td>
+              <td class="num"><strong>0.631</strong>&nbsp;&plusmn;&nbsp;0.075</td>
+              <td class="num">0.597&nbsp;&plusmn;&nbsp;0.041</td>
+            </tr>
+            <tr class="payoff-row">
+              <td>(1.1,&nbsp;-0.1)</td>
+              <td class="num"><strong>0.805</strong>&nbsp;&plusmn;&nbsp;0.102</td>
+              <td class="num">0.799&nbsp;&plusmn;&nbsp;0.090</td>
+              <td class="num"><strong>0.738</strong>&nbsp;&plusmn;&nbsp;0.027</td>
+              <td class="num">0.705&nbsp;&plusmn;&nbsp;0.155</td>
+            </tr>
+            <tr class="metric-row"><td colspan="5">Defection Reputation</td></tr>
+            <tr class="payoff-row">
+              <td>(1.0,&nbsp;0.0)</td>
+              <td class="num"><strong>0.504</strong>&nbsp;&plusmn;&nbsp;0.134</td>
+              <td class="num">0.428&nbsp;&plusmn;&nbsp;0.145</td>
+              <td class="num">0.296&nbsp;&plusmn;&nbsp;0.024</td>
+              <td class="num"><strong>0.307</strong>&nbsp;&plusmn;&nbsp;0.029</td>
+            </tr>
+            <tr class="payoff-row">
+              <td>(1.1,&nbsp;-0.1)</td>
+              <td class="num"><strong>0.478</strong>&nbsp;&plusmn;&nbsp;0.199</td>
+              <td class="num">0.443&nbsp;&plusmn;&nbsp;0.166</td>
+              <td class="num"><strong>0.418</strong>&nbsp;&plusmn;&nbsp;0.034</td>
+              <td class="num">0.316&nbsp;&plusmn;&nbsp;0.162</td>
+            </tr>
+            <tr class="metric-row"><td colspan="5">Cooperation-Based Reputation</td></tr>
+            <tr class="payoff-row">
+              <td>(1.0,&nbsp;0.0)</td>
+              <td class="num"><strong>0.822</strong>&nbsp;&plusmn;&nbsp;0.046</td>
+              <td class="num">0.800&nbsp;&plusmn;&nbsp;0.124</td>
+              <td class="num"><strong>0.646</strong>&nbsp;&plusmn;&nbsp;0.070</td>
+              <td class="num">0.597&nbsp;&plusmn;&nbsp;0.047</td>
+            </tr>
+            <tr class="payoff-row">
+              <td>(1.1,&nbsp;-0.1)</td>
+              <td class="num">0.797&nbsp;&plusmn;&nbsp;0.131</td>
+              <td class="num"><strong>0.830</strong>&nbsp;&plusmn;&nbsp;0.106</td>
+              <td class="num"><strong>0.718</strong>&nbsp;&plusmn;&nbsp;0.026</td>
+              <td class="num">0.460&nbsp;&plusmn;&nbsp;0.243</td>
+            </tr>
+            <tr class="metric-row"><td colspan="5">Defection-Based Reputation</td></tr>
+            <tr class="payoff-row">
+              <td>(1.0,&nbsp;0.0)</td>
+              <td class="num">0.186&nbsp;&plusmn;&nbsp;0.125</td>
+              <td class="num">0.240&nbsp;&plusmn;&nbsp;0.255</td>
+              <td class="num"><strong>0.398</strong>&nbsp;&plusmn;&nbsp;0.067</td>
+              <td class="num">0.397&nbsp;&plusmn;&nbsp;0.050</td>
+            </tr>
+            <tr class="payoff-row">
+              <td>(1.1,&nbsp;-0.1)</td>
+              <td class="num">0.422&nbsp;&plusmn;&nbsp;0.193</td>
+              <td class="num">0.233&nbsp;&plusmn;&nbsp;0.101</td>
+              <td class="num"><strong>0.501</strong>&nbsp;&plusmn;&nbsp;0.021</td>
+              <td class="num">0.341&nbsp;&plusmn;&nbsp;0.194</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="is-size-7 has-text-grey mt-2" style="text-align:justify;">
+        LERC generalises beyond pairwise play: in group interactions, LERC sustains cooperation at (1.1,&nbsp;-0.1) where CR-IM collapses (0.355 vs 0.157), and retains higher cooperation reputation across both payoff settings.
+      </p>
+    </div>
+
+    <!-- Coin Game Results -->
+    <h3 class="title is-4 mt-6">Coin Game</h3>
+    <p style="text-align:justify" class="mb-4">
+      LERC outperforms all baselines in the coin game, achieving over 70% own-coin collection ratio, slightly higher than Adalign. LOLA reaches around 60%, while other baselines, including the reputation-based method LR2, IPPO and COMA, fail to sustain cooperative behaviour. LERC maintains its advantage when scaled to larger grids and more agents, validating the robustness of reputation-based coordination under increased complexity.
+    </p>
+    <div class="mb-4">
+      <img src="static/images/coin_overall_performance.png" alt="Coin game learning curves: LERC vs LOLA, COMA, IPPO" style="max-width:100%; border-radius:6px;" loading="lazy"/>
+      <p class="is-size-7 has-text-grey mt-2 has-text-centered">Own-coin ratio, episode reward, and total coins collected over training. LERC consistently leads across all metrics.</p>
+    </div>
+    <div class="mt-4 mb-5">
+      <p class="academic-caption">Comparison performance in coin game under various punishment level (<em>P<sub>pen</sub></em>).</p>
+      <div class="table-container">
+        <table class="academic-table">
+          <thead>
+            <tr>
+              <th rowspan="2" class="has-text-left" style="vertical-align:bottom;">Metric</th>
+              <th colspan="7" class="num group-head">Methods</th>
+            </tr>
+            <tr>
+              <th class="num">LERC</th>
+              <th class="num">LR2</th>
+              <th class="num">AdAlign</th>
+              <th class="num">LOLA</th>
+              <th class="num">COMA</th>
+              <th class="num">IPPO</th>
+              <th class="num">CR-IM</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="metric-row"><td colspan="8">Own Coin</td></tr>
+            <tr class="payoff-row">
+              <td><em>P<sub>pen</sub></em>&nbsp;=&nbsp;-2</td>
+              <td class="num"><strong>0.74</strong>&nbsp;&plusmn;&nbsp;0.06</td>
+              <td class="num">0.55&nbsp;&plusmn;&nbsp;0.03</td>
+              <td class="num">0.70&nbsp;&plusmn;&nbsp;0.03</td>
+              <td class="num">0.58&nbsp;&plusmn;&nbsp;0.07</td>
+              <td class="num">0.44&nbsp;&plusmn;&nbsp;0.10</td>
+              <td class="num">0.51&nbsp;&plusmn;&nbsp;0.02</td>
+              <td class="num">0.68&nbsp;&plusmn;&nbsp;0.02</td>
+            </tr>
+            <tr class="payoff-row">
+              <td><em>P<sub>pen</sub></em>&nbsp;=&nbsp;-1</td>
+              <td class="num">0.55&nbsp;&plusmn;&nbsp;0.04</td>
+              <td class="num">0.52&nbsp;&plusmn;&nbsp;0.01</td>
+              <td class="num">0.51&nbsp;&plusmn;&nbsp;0.06</td>
+              <td class="num">0.51&nbsp;&plusmn;&nbsp;0.05</td>
+              <td class="num">0.46&nbsp;&plusmn;&nbsp;0.12</td>
+              <td class="num">0.49&nbsp;&plusmn;&nbsp;0.01</td>
+              <td class="num"><strong>0.58</strong>&nbsp;&plusmn;&nbsp;0.03</td>
+            </tr>
+            <tr class="metric-row"><td colspan="8">Reward</td></tr>
+            <tr class="payoff-row">
+              <td><em>P<sub>pen</sub></em>&nbsp;=&nbsp;-2</td>
+              <td class="num"><strong>8.64</strong>&nbsp;&plusmn;&nbsp;3.05</td>
+              <td class="num">1.34&nbsp;&plusmn;&nbsp;1.48</td>
+              <td class="num">6.92&nbsp;&plusmn;&nbsp;1.79</td>
+              <td class="num">3.32&nbsp;&plusmn;&nbsp;3.43</td>
+              <td class="num">-1.34&nbsp;&plusmn;&nbsp;2.05</td>
+              <td class="num">0.40&nbsp;&plusmn;&nbsp;0.78</td>
+              <td class="num">5.42&nbsp;&plusmn;&nbsp;1.19</td>
+            </tr>
+            <tr class="payoff-row">
+              <td><em>P<sub>pen</sub></em>&nbsp;=&nbsp;-1</td>
+              <td class="num">12.38&nbsp;&plusmn;&nbsp;3.56</td>
+              <td class="num">9.50&nbsp;&plusmn;&nbsp;2.67</td>
+              <td class="num">6.30&nbsp;&plusmn;&nbsp;4.83</td>
+              <td class="num">3.26&nbsp;&plusmn;&nbsp;4.91</td>
+              <td class="num">-0.86&nbsp;&plusmn;&nbsp;2.98</td>
+              <td class="num"><strong>12.81</strong>&nbsp;&plusmn;&nbsp;0.22</td>
+              <td class="num">10.01&nbsp;&plusmn;&nbsp;5.43</td>
+            </tr>
+            <tr class="metric-row"><td colspan="8">Coins</td></tr>
+            <tr class="payoff-row">
+              <td><em>P<sub>pen</sub></em>&nbsp;=&nbsp;-2</td>
+              <td class="num">34.50&nbsp;&plusmn;&nbsp;4.87</td>
+              <td class="num">49.05&nbsp;&plusmn;&nbsp;2.10</td>
+              <td class="num">43.47&nbsp;&plusmn;&nbsp;8.77</td>
+              <td class="num">31.54&nbsp;&plusmn;&nbsp;11.52</td>
+              <td class="num">12.12&nbsp;&plusmn;&nbsp;10.75</td>
+              <td class="num"><strong>51.04</strong>&nbsp;&plusmn;&nbsp;0.40</td>
+              <td class="num">29.79&nbsp;&plusmn;&nbsp;4.77</td>
+            </tr>
+            <tr class="payoff-row">
+              <td><em>P<sub>pen</sub></em>&nbsp;=&nbsp;-1</td>
+              <td class="num">43.54&nbsp;&plusmn;&nbsp;11.74</td>
+              <td class="num">40.69&nbsp;&plusmn;&nbsp;12.42</td>
+              <td class="num">24.77&nbsp;&plusmn;&nbsp;17.99</td>
+              <td class="num">30.40&nbsp;&plusmn;&nbsp;12.46</td>
+              <td class="num">14.87&nbsp;&plusmn;&nbsp;12.55</td>
+              <td class="num"><strong>52.00</strong>&nbsp;&plusmn;&nbsp;0.32</td>
+              <td class="num">41.21&nbsp;&plusmn;&nbsp;9.37</td>
+            </tr>
+            <tr class="metric-row"><td colspan="8">Own Rep.</td></tr>
+            <tr class="payoff-row">
+              <td><em>P<sub>pen</sub></em>&nbsp;=&nbsp;-2</td>
+              <td class="num"><strong>0.64</strong>&nbsp;&plusmn;&nbsp;0.11</td>
+              <td class="num">0.62&nbsp;&plusmn;&nbsp;0.18</td>
+              <td class="num">&mdash;</td>
+              <td class="num">&mdash;</td>
+              <td class="num">&mdash;</td>
+              <td class="num">&mdash;</td>
+              <td class="num">0.57&nbsp;&plusmn;&nbsp;0.16</td>
+            </tr>
+            <tr class="payoff-row">
+              <td><em>P<sub>pen</sub></em>&nbsp;=&nbsp;-1</td>
+              <td class="num">0.53&nbsp;&plusmn;&nbsp;0.12</td>
+              <td class="num">0.53&nbsp;&plusmn;&nbsp;0.19</td>
+              <td class="num">&mdash;</td>
+              <td class="num">&mdash;</td>
+              <td class="num">&mdash;</td>
+              <td class="num">&mdash;</td>
+              <td class="num"><strong>0.61</strong>&nbsp;&plusmn;&nbsp;0.09</td>
+            </tr>
+            <tr class="metric-row"><td colspan="8">Other Rep.</td></tr>
+            <tr class="payoff-row">
+              <td><em>P<sub>pen</sub></em>&nbsp;=&nbsp;-2</td>
+              <td class="num"><strong>0.07</strong>&nbsp;&plusmn;&nbsp;0.07</td>
+              <td class="num">0.59&nbsp;&plusmn;&nbsp;0.18</td>
+              <td class="num">&mdash;</td>
+              <td class="num">&mdash;</td>
+              <td class="num">&mdash;</td>
+              <td class="num">&mdash;</td>
+              <td class="num">0.06&nbsp;&plusmn;&nbsp;0.05</td>
+            </tr>
+            <tr class="payoff-row">
+              <td><em>P<sub>pen</sub></em>&nbsp;=&nbsp;-1</td>
+              <td class="num">0.20&nbsp;&plusmn;&nbsp;0.04</td>
+              <td class="num">0.53&nbsp;&plusmn;&nbsp;0.20</td>
+              <td class="num">&mdash;</td>
+              <td class="num">&mdash;</td>
+              <td class="num">&mdash;</td>
+              <td class="num">&mdash;</td>
+              <td class="num"><strong>0.20</strong>&nbsp;&plusmn;&nbsp;0.08</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="is-size-7 has-text-grey mt-2" style="text-align:justify;">
+        LERC leads on Own Coin ratio and episode Reward at the harsher punishment level (<em>P<sub>pen</sub></em>&nbsp;=&nbsp;-2), while IPPO accumulates the most coins by collecting indiscriminately. Dashes indicate baselines that do not expose a reputation signal.
+      </p>
+    </div>
+    <p class="is-size-4 has-text-weight-semibold mb-2">Coin Game Scalability Demonstrations</p>
+    <div style="max-width:600px; margin:0 auto;">
+      <div class="columns is-variable is-4">
+        <div class="column is-half has-text-centered">
+          <p class="is-size-5 has-text-weight-semibold mb-1">2 Agents · 3×3 Grid</p>
+          <div class="scalability-demo-frame">
+            <video class="scalability-demo-video" autoplay muted loop playsinline>
+              <source src="static/videos/coin_agent2_3x3.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+        <div class="column is-half has-text-centered">
+          <p class="is-size-5 has-text-weight-semibold mb-1">3 Agents · 4×4 Grid</p>
+          <div class="scalability-demo-frame">
+            <video class="scalability-demo-video" autoplay muted loop playsinline>
+              <source src="static/videos/coin_agent3_4x4.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="is-size-7 has-text-grey mt-2 has-text-centered">LERC maintains cooperative coin collection as the number of agents and grid size increase, demonstrating scalability beyond the standard two-agent setting.</p>
+
+    <!-- Coin Game League Results -->
+    <h3 class="title is-4 mt-6">Coin Game League Evaluation</h3>
+    <div class="columns is-variable is-5" style="align-items:stretch;">
+
+      <!-- Left: text -->
+      <div class="column is-6" style="display:flex; flex-direction:column; justify-content:center;">
+        <div class="content" style="font-size:0.95rem; line-height:1.7; color:#3a3a3a; text-align:justify;">
+          <p>
+            To assess cross-strategy robustness, we conduct a full pairwise league evaluation in the coin game. Each policy is paired with every other policy across seeds and evaluation episodes. Each cell reports two episode rewards: the upper value for the row agent and the lower value for the column agent. Blue shading denotes positive reward and red shading denotes negative reward.
+          </p>
+          <p>
+            LERC shows the strongest league performance. In self-play, it attains the highest mutual reward, indicating stable cooperation between two LERC agents. Against heterogeneous partners, LERC keeps positive rewards in most pairings and is the only policy that achieves positive joint reward when paired with IPPO. It also remains clearly positive against LOLA and COMA. These results indicate that LERC resists exploitation while maintaining cooperative collection behaviour across the league.
+          </p>
+        </div>
+      </div>
+
+      <!-- Right: figure -->
+      <div class="column is-6" style="display:flex; flex-direction:column; justify-content:center; align-items:center;">
+        <figure style="margin:0; width:75%;">
+          <img src="static/images/coingame_full_league_results.png"
+               alt="Full pairwise league evaluation matrix for the coin game"
+               style="width:100%; height:auto; display:block; border-radius:6px;"
+               loading="lazy">
+        </figure>
+        <p class="is-size-7 has-text-grey mt-2" style="text-align:justify; width:85%;">
+          Full pairwise league evaluation among LERC and baseline policies in the coin game. Each cell reports two episode rewards: the upper value for the row agent and the lower value for the column agent. Blue and red shading indicate positive and negative rewards. Values are averaged over 10 seeds with 10 evaluation episodes per pairing.
+        </p>
+      </div>
+
+    </div>
+    <!-- End Coin Game League Results -->
+
+    <!-- Commons Harvest Open Results -->
+    <h3 class="title is-4 mt-6">Commons Harvest Open</h3>
+    <div class="columns is-variable is-5" style="align-items:stretch;">
+      <!-- Left: heatmap figure -->
+      <div class="column is-5" style="display:flex; flex-direction:column; justify-content:center; align-items:center;">
+        <figure style="margin:0; width:85%;">
+          <img src="static/images/harvest_eval_heatmap.png"
+               alt="Normalised reward and Gini coefficient in Commons Harvest Open"
+               style="width:100%; height:auto; display:block; border-radius:6px;"
+               loading="lazy">
+        </figure>
+        <p class="is-size-7 has-text-grey mt-2" style="text-align:justify; width:85%;">
+          Normalised reward and Gini coefficient evaluated in Commons Harvest Open under self-play.
+        </p>
+      </div>
+      <!-- Right: description -->
+      <div class="column is-7" style="display:flex; flex-direction:column; justify-content:center;">
+        <div class="content" style="font-size:0.95rem; line-height:1.7; color:#3a3a3a; text-align:justify;">
+          <p>
+            We validate LERC in Commons Harvest Open, reporting episode reward normalised via min-max scaling between random agent and highest exploiter performance, alongside the Gini coefficient to measure payoff distribution among agents in apple collection. Results indicate that LERC not only promotes efficient resource harvesting but also maintains equitable payoff distribution.
+          </p>
+        </div>
+      </div>
+    </div>
+    <p style="text-align:justify; font-size:0.95rem; line-height:1.7; color:#3a3a3a;" class="mb-3">
+      We also render evaluation trajectories to inspect learned behaviour. In self-play with seven copies of each evaluated policy, LERC agents harvest sustainably and allow apple patches to regrow across the episode. In contrast, IPPO agents consume resources aggressively, leading to full patch depletion by the middle of the episode.
+    </p>
+
+    <!-- Row styles -->
+    <style>
+      .harvest-wide { margin-left:-20px; margin-right:-20px; }
+      .harvest-row { display:flex; align-items:stretch; gap:1rem; margin-bottom:1.5rem; }
+      .harvest-label { writing-mode:vertical-rl; transform:rotate(180deg); font-weight:700; font-size:1rem; text-align:center; padding:0 0.25rem; flex:0 0 auto; display:flex; align-items:center; justify-content:center; }
+      .harvest-video-wrap { flex:0 0 22%; border-radius:6px; overflow:hidden; }
+      .harvest-video-wrap video { width:100%; height:100%; object-fit:cover; display:block; border-radius:6px; }
+      .harvest-img-wrap { flex:1; min-width:0; border-radius:6px; overflow:hidden; display:flex; align-items:stretch; }
+      .harvest-img-wrap img { width:100%; height:100%; object-fit:fill; display:block; border-radius:6px; }
+    </style>
+
+    <div class="harvest-wide">
+      <!-- LERC row -->
+      <div class="harvest-row">
+        <div class="harvest-label" style="color:#2563eb;">LERC</div>
+        <div class="harvest-video-wrap" style="padding-top:28px;">
+          <video autoplay muted loop playsinline>
+            <source src="static/videos/harvest_LERC.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="harvest-img-wrap">
+          <img src="static/images/harvest_LERC.png" alt="LERC evaluation trajectory frames in Commons Harvest Open" loading="lazy">
+        </div>
+      </div>
+
+      <!-- IPPO row -->
+      <div class="harvest-row">
+        <div class="harvest-label" style="color:#dc2626;">IPPO</div>
+        <div class="harvest-video-wrap" style="padding-top:28px;">
+          <video autoplay muted loop playsinline>
+            <source src="static/videos/harvest_IPPO.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="harvest-img-wrap">
+          <img src="static/images/harvest_IPPO.png" alt="IPPO evaluation trajectory frames in Commons Harvest Open" loading="lazy">
+        </div>
+      </div>
+
+      <p class="is-size-7 has-text-grey mt-2" style="text-align:justify;">
+        Evaluation trajectories in Commons Harvest Open. LERC agents (top row) maintain sustainable harvesting and preserve apple regrowth throughout the episode. IPPO agents (bottom row) rapidly exhaust the shared resource. The evaluated scenario includes a fixed population of 7 copies of the policy.
+      </p>
+    </div>
+    <!-- End Commons Harvest Open Results -->
+
+    <!-- Ablation Studies -->
+    <style>
+      .ablation-wide { margin-left:-20px; margin-right:-20px; }
+      .ablation-img-frame { height:260px; display:flex; align-items:center; justify-content:center; }
+      .ablation-img-frame img { height:100%; width:auto; max-width:100%; border-radius:6px; display:block; }
+      .ablation-img-frame-auto { display:flex; align-items:center; justify-content:center; }
+      .ablation-img-frame-auto img { max-width:100%; height:auto; border-radius:6px; display:block; }
+      .ablation-caption { margin-top:0.25rem !important; }
+    </style>
+    <h3 class="title is-4 mt-6">Ablation Studies</h3>
+    <p style="text-align:justify" class="mb-2">
+      We isolate the contribution of each LERC component by training four reduced variants. CR removes the interaction measure, IM removes consequence reasoning, CR-IM replaces the attention head with a generic action evaluation module, and Repu drops both consequence reasoning and structured evaluation. Across matrix games and the coin game, removing any component degrades performance, with the attention mechanism proving critical for context-sensitive evaluation.
+    </p>
+    <div class="ablation-wide">
+      <div class="columns is-variable is-5 is-vcentered">
+        <div class="column is-7">
+          <div class="ablation-img-frame">
+            <img src="static/images/ablation_matrix_heatmap.png"
+                 alt="Ablation heatmap across payoff combinations in matrix games"
+                 loading="lazy"/>
+          </div>
+          <p class="is-size-7 has-text-grey ablation-caption" style="text-align:justify;">
+            Cooperation level across payoff combinations in matrix games. The full LERC agent consistently outperforms its ablation variants, and removing any single component degrades performance. The IPPO row at the bottom anchors the comparison.
+          </p>
+        </div>
+        <div class="column is-5">
+          <div class="ablation-img-frame-auto">
+            <table class="academic-table" style="font-size:0.78rem;">
+              <thead>
+                <tr>
+                  <th class="has-text-left">&nbsp;</th>
+                  <th class="num">LERC</th>
+                  <th class="num">CR</th>
+                  <th class="num">IM</th>
+                  <th class="num">CR-IM</th>
+                  <th class="num">Repu</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Own Coin</td>
+                  <td class="num"><strong>0.74</strong>&nbsp;&plusmn;&nbsp;0.06</td>
+                  <td class="num">0.65&nbsp;&plusmn;&nbsp;0.10</td>
+                  <td class="num">0.59&nbsp;&plusmn;&nbsp;0.10</td>
+                  <td class="num">0.68&nbsp;&plusmn;&nbsp;0.02</td>
+                  <td class="num">0.58&nbsp;&plusmn;&nbsp;0.06</td>
+                </tr>
+                <tr>
+                  <td>Reward</td>
+                  <td class="num"><strong>8.6</strong>&nbsp;&plusmn;&nbsp;3.1</td>
+                  <td class="num">5.3&nbsp;&plusmn;&nbsp;4.1</td>
+                  <td class="num">3.4&nbsp;&plusmn;&nbsp;4.0</td>
+                  <td class="num">5.4&nbsp;&plusmn;&nbsp;1.2</td>
+                  <td class="num">3.2&nbsp;&plusmn;&nbsp;2.5</td>
+                </tr>
+                <tr>
+                  <td>Coins</td>
+                  <td class="num">34.5&nbsp;&plusmn;&nbsp;4.9</td>
+                  <td class="num">32.6&nbsp;&plusmn;&nbsp;4.3</td>
+                  <td class="num">33.5&nbsp;&plusmn;&nbsp;5.8</td>
+                  <td class="num">29.8&nbsp;&plusmn;&nbsp;4.8</td>
+                  <td class="num">35.2&nbsp;&plusmn;&nbsp;3.2</td>
+                </tr>
+                <tr>
+                  <td>Own Rep.</td>
+                  <td class="num">0.64&nbsp;&plusmn;&nbsp;0.15</td>
+                  <td class="num">0.64&nbsp;&plusmn;&nbsp;0.15</td>
+                  <td class="num">0.56&nbsp;&plusmn;&nbsp;0.09</td>
+                  <td class="num">0.57&nbsp;&plusmn;&nbsp;0.16</td>
+                  <td class="num"><strong>0.81</strong>&nbsp;&plusmn;&nbsp;0.10</td>
+                </tr>
+                <tr>
+                  <td>Other Rep.</td>
+                  <td class="num"><strong>0.07</strong>&nbsp;&plusmn;&nbsp;0.07</td>
+                  <td class="num">0.09&nbsp;&plusmn;&nbsp;0.11</td>
+                  <td class="num">0.13&nbsp;&plusmn;&nbsp;0.06</td>
+                  <td class="num">0.07&nbsp;&plusmn;&nbsp;0.05</td>
+                  <td class="num">0.10&nbsp;&plusmn;&nbsp;0.18</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="is-size-7 has-text-grey ablation-caption" style="text-align:justify;">
+            Coin game metrics under each ablation variant. LERC retains the highest own-coin ratio and episode reward, with attention-based evaluation contributing most to behavioural discrimination.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!-- End Ablation Studies -->
+
+  </div>
+</section>
+<!-- End Experimental Results -->
+
+</main>
+
+  <footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+
+          <p>
+            This page was built using the Academic Project Page Template, which was adapted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+            You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license"  href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
+            Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Statcounter tracking code -->
+  
+<!-- You can add a tracker to track page visits by creating an account at statcounter.com -->
+
+    <!-- End of Statcounter Code -->
+
+  </body>
+  </html>
